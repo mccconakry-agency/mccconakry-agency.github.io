@@ -49,31 +49,20 @@
   .actions button { height: 34px; min-width: 36px; padding: 0 9px; border-radius: 99px; border: 1px solid var(--line); background: rgba(0,0,0,.18); font-weight: 700; font-size: 12px; display: grid; place-items: center; }
   .actions svg, .bar svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .poste { flex: none; margin-top: 18px; }
-  .role { margin: 0; font-weight: 700; font-size: 15px; }
-  .role2 { margin: 1px 0 0; font-size: 13.5px; opacity: .75; }
-  .ctx { margin-top: 10px; border: 1px dashed var(--line); background: rgba(0,0,0,.18); border-radius: 99px; padding: 5px 11px; font-weight: 500; font-size: 12px; }
-  .ctx.on { border-style: solid; border-color: #fff; }
-
-  .hero { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; transition: opacity .35s ease; }
-  .name { margin: 0 0 0 -.02em; font-size: 100px; }
+  .hero { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; transition: opacity .35s ease; }
+  .name { margin: 0 0 0 -.02em; font-size: 88px; }
   .name span { display: block; white-space: nowrap; overflow: hidden; padding-top: .06em; }
   .name i { display: block; font-style: normal; }
-  /* Signature animée : les mots-clés montent un à un (esprit des animations « Language » de la charte) */
-  .kw { position: relative; height: .92em; overflow: hidden; margin: 8px 0 0; font-size: 26px; }
-  .kw b { position: absolute; left: 0; top: 0; font-weight: normal; white-space: nowrap; padding-top: .06em; transform: translateY(105%); }
-  .kw b.in { animation: kwIn .55s var(--out) forwards; }
-  .kw b.out { animation: kwOut .45s var(--ease) forwards; }
-  @keyframes kwIn { from { transform: translateY(105%); } to { transform: translateY(0); } }
-  @keyframes kwOut { from { transform: translateY(0); } to { transform: translateY(-105%); } }
+  /* Poste juste sous le nom */
+  .poste { margin-top: 12px; }
+  .role { margin: 0; font-weight: 700; font-size: 15px; }
+  .role2 { margin: 1px 0 0; font-size: 13.5px; opacity: .75; }
 
   /* ---------- Bloc QR : grand QR blanc sur noir ---------- */
-  .stage { flex: none; margin-top: 16px; }
-  .cta { margin: 0; font-weight: 700; font-size: 13.5px; }
-  .cta2 { margin: 1px 0 16px; font-size: 12.5px; opacity: .7; }
-  .qrwrap { position: relative; width: min(74vw, 36dvh, 360px); aspect-ratio: 1; transition: width .45s var(--ease); }
-  .stage.zoom .qrwrap { width: min(100%, 60dvh); }
-  #app.zoomed .hero, #app.zoomed .poste { opacity: 0; pointer-events: none; }
+  .stage { flex: none; margin-top: 22px; }
+  .qrwrap { position: relative; width: min(78vw, 38dvh, 380px); aspect-ratio: 1; transition: width .45s var(--ease); }
+  .stage.zoom .qrwrap { width: min(100%, 62dvh); }
+  #app.zoomed .hero { opacity: 0; pointer-events: none; }
   .tile { position: absolute; inset: 0; background: #fff; padding: 5%; touch-action: pan-y; }
   .tile canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
   .tile.flip { animation: flip .5s var(--ease); }
@@ -88,10 +77,16 @@
   .bar { flex: none; display: flex; align-items: center; gap: 6px; margin-top: 14px; }
   .modes { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .modes::-webkit-scrollbar { display: none; }
-  .modes button { flex: none; }
-  .bar button { height: 34px; border: 1px solid var(--line); background: transparent; border-radius: 99px; padding: 0 12px; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+  /* Onglets en pictos : Contact, Ma carte, Présentation agence */
+  .modes button { flex: none; width: 54px; padding: 0; display: grid; place-items: center; }
+  .modes svg { width: 20px; height: 20px; }
+  .bar button { height: 38px; border: 1px solid var(--line); background: transparent; border-radius: 99px; }
   .modes button.on { background: #fff; color: #000; border-color: #fff; }
-  .bar .share { flex: none; margin-left: auto; width: 34px; padding: 0; display: grid; place-items: center; background: #fff; color: #000; border-color: #fff; }
+  .bar .share { flex: none; margin-left: auto; width: 38px; padding: 0; display: grid; place-items: center; background: #fff; color: #000; border-color: #fff; }
+  /* Pied de carte : site web de l'agence + signature TRUTH WELL TOLD™ (blanc sur noir, actif officiel de la charte) */
+  .foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.18); }
+  .foot a { font-weight: 700; font-size: 12px; color: #fff; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .twt { height: 11px; width: auto; fill: #fff; flex: none; }
 
   /* ---------- Ouverture : la carte se construit sous les yeux, puis reste en place ---------- */
   body.play .logo { animation: wipe .6s .15s var(--ease) both; }
@@ -100,9 +95,9 @@
   body.play .portrait img, body.play .portrait .ph { animation: settle 1.6s .55s var(--out) both, kenburns 24s 2.2s ease-in-out infinite alternate; }
   body.play .name i { animation: rise .7s 1.15s var(--out) both; }
   body.play .name span + span i { animation-delay: 1.28s; }
-  body.play .poste { animation: slide .55s 1.7s var(--out) both; }
-  body.play .kw { animation: fade .5s 1.9s both; }
-  body.play .cta, body.play .cta2 { animation: slide .5s 2s var(--out) both; }
+  body.play .poste { animation: slide .55s 1.6s var(--out) both; }
+  body.play .foot { animation: fade .6s 2.6s both; }
+  body.play .twt { animation: wipe .8s 2.7s var(--ease) both; }
   body.play .qrwrap { animation: wipeDown .6s 2.1s var(--ease) both; }
   body.play .corner { animation: pop .4s 2.6s var(--out) both, aim 2.6s 3s var(--ease) infinite; }
   body.play .bar { animation: slide .5s 2.5s var(--out) both; }
@@ -164,20 +159,12 @@
     </div>
   </header>
 
-  <section class="poste">
-    <p class="role" id="role"></p>
-    <p class="role2" id="role2"></p>
-    <button class="ctx" id="ctxBtn"></button>
-  </section>
-
   <section class="hero">
     <h1 class="name hl" id="name"><span><i></i></span><span><i></i></span></h1>
-    <div class="kw hl" id="kw" aria-live="off"></div>
+    <div class="poste"><p class="role" id="role"></p><p class="role2" id="role2"></p></div>
   </section>
 
   <section class="stage" id="stage">
-    <p class="cta" id="cta"></p>
-    <p class="cta2" id="cta2"></p>
     <div class="qrwrap">
       <div class="tile" id="tile"><canvas id="qr" aria-label="QR code"></canvas></div>
       <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
@@ -188,6 +175,10 @@
     <div class="modes" id="modes"></div>
     <button class="share" id="shareBtn" aria-label="Partager"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
   </nav>
+  <footer class="foot">
+    <a id="web" target="_blank" rel="noopener"></a>
+    <svg class="twt" viewBox="96 450 1728 180" role="img" aria-label="TRUTH WELL TOLD™"><path d="M177.9,497.93v130.25h-48.88v-130.25h-33v-46.1h114.88v46.1h-33Z M217.45,451.82h55.68c38.04,0,62.23,20.41,62.23,57.19,0,20.91-8.31,36.28-22.67,45.85l25.7,73.31h-50.64l-18.64-62.98h-3.78v62.98h-47.87v-176.36ZM265.32,494.15v32.75h5.79c10.58,0,16.88-5.79,16.88-16.12s-6.55-16.12-16.88-16.63h-5.79Z M402.11,629.94c-38.29,0-60.46-22.17-60.46-60.97v-117.15h48.88v117.4c0,9.83,5.04,16.12,12.85,16.12s13.1-6.3,13.1-16.12v-117.4h48.88v117.4c0,37.54-24.19,60.72-63.24,60.72Z M552.26,497.93v130.25h-48.88v-130.25h-33v-46.1h114.88v46.1h-33Z M591.81,451.82h48.88v64.5h22.42v-64.5h48.88v176.36h-48.88v-66.51h-22.42v66.51h-48.88v-176.36Z M799.91,451.82l9.32,102.54,14.61-102.54h38.8l14.61,102.54,9.57-102.54h47.36l-26.96,176.36h-52.66l-12.6-100.52-12.6,100.52h-50.14l-26.96-176.36h47.62Z M940.48,451.82h93.72v45.85h-45.1v22.93h42.58v40.81h-42.58v22.67h45.1v44.09h-93.72v-176.36Z M1041.75,451.82h48.62v132.27h43.84v44.09h-92.46v-176.36Z M1141.77,451.82h48.62v132.27h43.84v44.09h-92.46v-176.36Z M1346.33,497.93v130.25h-48.88v-130.25h-33v-46.1h114.88v46.1h-33Z M1445.84,629.94c-40.56,0-67.27-32.5-67.27-89.94s26.71-89.94,67.27-89.94,67.27,32.5,67.27,89.94-26.45,89.94-67.27,89.94ZM1445.84,585.1c11.84,0,18.39-15.62,18.39-44.34s-6.55-44.34-18.39-44.34-18.39,15.62-18.39,44.34,6.8,44.34,18.39,44.34Z M1520.66,451.82h48.62v132.27h43.84v44.09h-92.46v-176.36Z M1620.68,451.82h53.16c45.1,0,73.57,31.74,73.57,88.18s-28.47,88.18-73.57,88.18h-53.16v-176.36ZM1669.3,498.18v85.91h.76c19.65,0,28.47-14.61,28.47-42.83s-8.82-42.83-28.47-43.08h-.76Z M1756.71,462.91h-9.07v-11.08h31.74v11.08h-9.07v33.26h-13.6v-33.26ZM1782.16,451.82h17.89l2.77,25.95,3.02-25.95h18.14v44.34h-11.34l.25-31.49-4.54,31.49h-11.08l-4.28-30.74.25,30.74h-11.08v-44.34Z"/></svg>
+  </footer>
 </main>
 <div class="skip" id="skip"></div>
 
@@ -206,25 +197,15 @@
       <div><label for="f-whatsapp">WhatsApp <small data-t="waHint"></small></label><input id="f-whatsapp" inputmode="tel"></div>
       <div><label for="f-email" data-t="email"></label><input id="f-email" inputmode="email"></div>
     </div>
-    <label for="f-motsFR"><span data-t="kwFR"></span> <small data-t="kwHint"></small></label><input id="f-motsFR" placeholder="Idées, Stratégie, Émotion">
-    <label for="f-motsEN"><span data-t="kwEN"></span> <small data-t="kwHint"></small></label><input id="f-motsEN" placeholder="Ideas, Strategy, Emotion">
     <label for="f-bioFR">Bio (FR) <span class="count" id="c-bioFR"></span></label><textarea id="f-bioFR" maxlength="140"></textarea>
     <label for="f-bioEN">Bio (EN) <span class="count" id="c-bioEN"></span></label><textarea id="f-bioEN" maxlength="140"></textarea>
     <label for="f-portfolio">Portfolio <small data-t="pfHint"></small></label><input id="f-portfolio" inputmode="url" placeholder="https://…">
     <div class="grid2">
-      <div><label for="f-site" data-t="site"></label><input id="f-site" inputmode="url"></div>
       <div><label for="f-ville" data-t="ville"></label><input id="f-ville"></div>
+      <div><label for="f-rue" data-t="rue"></label><input id="f-rue"></div>
     </div>
-    <label for="f-rue" data-t="rue"></label><input id="f-rue">
     <div class="btns"><button class="btn" type="submit" data-t="save"></button><button class="btn ghost" type="button" data-close data-t="cancel"></button></div>
   </form>
-</div></div>
-
-<div class="sheet" id="sheetCtx"><div class="panel">
-  <h2 class="hl" id="ctxTitle"></h2><p class="sub" id="ctxSub"></p>
-  <label for="c-lieu" data-t="where"></label><input id="c-lieu" maxlength="40">
-  <div class="chips" id="ctxChips"></div>
-  <div class="btns"><button class="btn" id="ctxSave" data-t="activate"></button><button class="btn ghost" id="ctxOff" data-t="deactivate"></button><button class="btn ghost" data-close data-t="cancel"></button></div>
 </div></div>
 
 <div class="sheet" id="sheetShare"><div class="panel">
@@ -242,18 +223,20 @@
   <h2 class="hl" id="carTitle"></h2><p class="sub" id="carSub"></p>
   <form id="carForm" autocomplete="off">
     <div class="grid2">
-      <div><label for="k-nom" data-t="who"></label><input id="k-nom" required></div>
-      <div><label for="k-tel">WhatsApp / tél.</label><input id="k-tel" inputmode="tel"></div>
+      <div><label for="k-prenom" data-t="prenom"></label><input id="k-prenom" autocapitalize="words"></div>
+      <div><label for="k-nom" data-t="nom"></label><input id="k-nom" autocapitalize="words"></div>
     </div>
+    <label for="k-tel">WhatsApp / tél.</label><input id="k-tel" inputmode="tel">
     <label for="k-lieu" data-t="where"></label><input id="k-lieu">
     <label for="k-note" data-t="note2"></label><input id="k-note">
-    <div class="btns"><button class="btn" type="submit" data-t="add"></button><button class="btn ghost" type="button" id="carCsv" data-t="export"></button><button class="btn ghost" type="button" data-close data-t="close"></button></div>
+    <div class="btns"><button class="btn" type="submit" data-t="add"></button><button class="btn ghost" type="button" data-close data-t="close"></button></div>
   </form>
   <div id="carList"></div>
 </div></div>
 
-<script src="config.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="../agence.js?v=9"></script>
 <script src="qrcode.min.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

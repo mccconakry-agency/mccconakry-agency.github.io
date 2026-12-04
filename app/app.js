@@ -3,7 +3,8 @@
    Tout fonctionne hors ligne : le QR « Contact » contient la fiche complète (vCard 3.0),
    les données restent dans le téléphone (localStorage). */
 
-const K = { profil: 'carte.profil', carnet: 'carte.carnet', ctx: 'carte.contexte', lang: 'carte.lang' };
+const K = { profil: 'carte.profil', carnet: 'carte.carnet', lang: 'carte.lang' };
+const AG = Object.assign({ site: '', presentation: '' }, window.AGENCE);
 const $ = s => document.querySelector(s);
 const BIO_MAX = 100;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,48 +13,37 @@ function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); retur
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { alert('Stockage plein : photo trop lourde ?'); return false; } }
 
 let P = Object.assign({}, window.CARTE_DEFAUT, load(K.profil, {}));
-let ctx = load(K.ctx, null);
-if (ctx && new Date(ctx.date).toDateString() !== new Date().toDateString()) { ctx = null; localStorage.removeItem(K.ctx); } // un contexte ne vaut que pour la journée
+try { localStorage.removeItem('carte.contexte'); } catch (e) { } // ancienne fonction « Où sommes-nous », retirée
 let lang = load(K.lang, 'fr');
 let mode = 'contact';
 
 /* ---------- Textes FR / EN ---------- */
 const T = {
   fr: {
-    cta: { contact: 'Scannez-moi pour m\u2019enregistrer', carte: 'Scannez pour découvrir ma carte', whatsapp: 'Scannez pour m\u2019écrire sur WhatsApp', portfolio: 'Scannez pour voir mon travail' },
-    modes: { contact: 'Contact', carte: 'Ma carte', whatsapp: 'WhatsApp', portfolio: 'Portfolio' },
-    ctxNone: '+ Où sommes-nous ?', note: '+ Noter cette rencontre', hint: 'Toucher pour passer',
-    zoomHint: 'Touchez le QR pour l\u2019agrandir', share: 'Partager',
-    kwDefault: 'Idées, Stratégie, Émotion', kwFR: 'Ma signature (FR)', kwEN: 'Ma signature (EN)', kwHint: '3 à 5 mots, séparés par des virgules',
+    modes: { contact: 'Contact', carte: 'Ma carte', presentation: 'Présentation agence' },
+    share: 'Partager',
     setTitle: 'Mon profil', setSub: 'Ces informations restent sur ce téléphone. Elles alimentent votre QR.',
     photo: 'Photo', photoHint: 'portrait, fond uni', prenom: 'Prénom', nom: 'Nom', tel1: 'Téléphone principal', tel2: 'Téléphone 2',
     waHint: 'vide = principal', email: 'Email pro', pfHint: 'lien vers vos travaux (option)', site: 'Site web', ville: 'Ville', rue: 'Adresse',
     theme: 'Style de carte', save: 'Enregistrer', cancel: 'Annuler', close: 'Fermer',
-    ctxTitle: 'La rencontre', ctxSub: 'Le lieu et la date sont glissés dans votre fiche : votre contact saura toujours d\u2019où il vous connaît. Valable aujourd\u2019hui.',
-    where: 'Lieu / événement', activate: 'Activer', deactivate: 'Retirer',
-    chips: ['Rendez-vous client', 'Salon', 'Conférence', 'Soirée', 'Tournage'],
+    where: 'Lieu de l\u2019événement',
     carTitle: 'Carnet', carSub: 'Vos rencontres, gardées sur ce téléphone. Pour ne jamais oublier une relance.',
-    who: 'Nom', note2: 'Note', add: 'Ajouter', export: 'Exporter (CSV)', empty: 'Aucune rencontre notée pour l\u2019instant.', relance: 'Relancer sur WhatsApp →',
+    note2: 'Note', add: 'Ajouter', needName: 'Indiquez au moins un prénom ou un nom.', empty: 'Aucune rencontre notée pour l\u2019instant.', relance: 'Relancer sur WhatsApp →',
     welcome: 'Bienvenue ! Renseignez vos informations pour créer votre carte.',
     noWa: 'Ajoutez un numéro WhatsApp dans votre profil.',
     shTitle: 'Partager', shSub: 'Pour quelqu\u2019un qui n\u2019est pas en face de vous : envoyez votre carte par message.',
     vcf: 'Télécharger la fiche (.vcf)', cardLink: 'Ma carte :', photoSite: 'Photo pour la carte en ligne :', tel: 'Tél.', mailSubject: 'Mes coordonnées'
   },
   en: {
-    cta: { contact: 'Scan me to save my contact', carte: 'Scan to discover my card', whatsapp: 'Scan to message me on WhatsApp', portfolio: 'Scan to see my work' },
-    modes: { contact: 'Contact', carte: 'My card', whatsapp: 'WhatsApp', portfolio: 'Portfolio' },
-    ctxNone: '+ Where are we?', note: '+ Log this meeting', hint: 'Tap to skip',
-    zoomHint: 'Tap the QR to enlarge it', share: 'Share',
-    kwDefault: 'Ideas, Strategy, Emotion', kwFR: 'My signature (FR)', kwEN: 'My signature (EN)', kwHint: '3 to 5 words, comma-separated',
+    modes: { contact: 'Contact', carte: 'My card', presentation: 'Agency presentation' },
+    share: 'Share',
     setTitle: 'My profile', setSub: 'Your details stay on this phone. They feed your QR code.',
     photo: 'Photo', photoHint: 'portrait, plain background', prenom: 'First name', nom: 'Last name', tel1: 'Main phone', tel2: 'Second phone',
     waHint: 'empty = main', email: 'Work email', pfHint: 'link to your work (optional)', site: 'Website', ville: 'City', rue: 'Address',
     theme: 'Card style', save: 'Save', cancel: 'Cancel', close: 'Close',
-    ctxTitle: 'The meeting', ctxSub: 'Place and date are added to your contact card, so people always remember where they met you. Valid today.',
-    where: 'Place / event', activate: 'Turn on', deactivate: 'Remove',
-    chips: ['Client meeting', 'Trade show', 'Conference', 'Evening event', 'Shoot'],
+    where: 'Event location',
     carTitle: 'Log', carSub: 'Your meetings, kept on this phone, so you never miss a follow-up.',
-    who: 'Name', note2: 'Note', add: 'Add', export: 'Export (CSV)', empty: 'No meetings logged yet.', relance: 'Follow up on WhatsApp →',
+    note2: 'Note', add: 'Add', needName: 'Enter at least a first or last name.', empty: 'No meetings logged yet.', relance: 'Follow up on WhatsApp →',
     welcome: 'Welcome! Fill in your details to create your card.',
     noWa: 'Add a WhatsApp number in your profile.',
     shTitle: 'Share', shSub: 'For someone who isn\u2019t in front of you: send your card in a message.',
@@ -71,9 +61,13 @@ const fullName = () => [P.prenom, P.nom].filter(Boolean).join(' ');
 function waNumber() { return tel(P.whatsapp) || tel(P.tel1); }
 function waText() {
   const p = P.prenom || '';
-  if (lang === 'en') return ctx ? `Hi ${p}, great to meet you (${ctx.lieu})!` : `Hi ${p}, great to meet you!`;
-  return ctx ? `Bonjour ${p}, ravi(e) de notre échange (${ctx.lieu}) !` : `Bonjour ${p}, ravi(e) de vous avoir rencontré(e) !`;
+  return lang === 'en' ? `Hi ${p}, great to meet you!` : `Bonjour ${p}, ravi(e) de vous avoir rencontré(e) !`;
 }
+// Site web de l'agence (agence.js) et présentation (fichier à la racine du site ou lien complet)
+const siteRoot = () => new URL('../', location.href).href;
+const agencySite = () => AG.site || P.site || '';
+const withHttps = u => { u = String(u || '').trim(); return !u ? '' : /^https?:\/\//i.test(u) ? u : 'https://' + u; };
+function presentationURL() { return AG.presentation ? new URL(AG.presentation, siteRoot()).href : ''; }
 function waURL() { const n = waNumber(); return n ? `https://wa.me/${n.replace(/^\+/, '')}?text=${encodeURIComponent(waText())}` : ''; }
 
 function vcard(photoB64) {
@@ -87,11 +81,10 @@ function vcard(photoB64) {
   if (wa && wa !== t1 && wa !== t2) L.push(`item1.TEL:${wa}`, 'item1.X-ABLabel:WhatsApp');
   if (wa) L.push(`item2.URL:${waURL()}`, 'item2.X-ABLabel:WhatsApp');
   if (P.email) L.push(`EMAIL;TYPE=INTERNET,WORK:${P.email}`);
-  if (P.site) L.push(`URL;TYPE=WORK:${P.site}`);
+  if (agencySite()) L.push(`URL;TYPE=WORK:${withHttps(agencySite())}`);
   if (P.portfolio) L.push(`item3.URL:${P.portfolio}`, 'item3.X-ABLabel:Portfolio');
   if (P.rue || P.ville || P.pays) L.push(`ADR;TYPE=WORK:;;${esc(P.rue)};${esc(P.ville)};;;${esc(P.pays)}`);
   const note = [];
-  if (ctx) note.push(`Rencontre · Met: ${ctx.lieu}, ${dateTxt(ctx.date, 'fr')}`);
   if (P.bioFR) note.push(P.bioFR);
   if (P.bioEN) note.push(P.bioEN);
   if (note.length) L.push(`NOTE:${esc(note.join('\n\n'))}`);
@@ -110,20 +103,26 @@ const CARD_KEYS = ['prenom', 'nom', 'posteFR', 'posteEN', 'tel1', 'tel2', 'whats
   'motsFR', 'motsEN', 'site', 'rue', 'ville', 'pays', 'org', 'lieu', 'date'];
 const CARD_DEF = { ville: 'Conakry', pays: 'Guinée', org: 'McCANN Conakry' };
 const cardEnc = v => encodeURIComponent(String(v || '')).replace(/%(2B|40|3A|2F|2C)/g, decodeURIComponent).replace(/~/g, '%7E').replace(/_/g, '%5F').replace(/%20/g, '_');
-function cardBase() { return new URL('../', location.href).href; }
 function cardURL() {
   const d = Object.assign({}, P);
-  if (ctx) { const x = new Date(ctx.date); d.lieu = ctx.lieu; d.date = `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}${String(x.getDate()).padStart(2, '0')}`; }
+  // Champs retirés (signature, site perso, lieu de rencontre) : places gardées vides pour rester compatible avec les liens déjà partagés
+  ['motsFR', 'motsEN', 'site', 'lieu', 'date'].forEach(k => { d[k] = ''; });
   Object.keys(CARD_DEF).forEach(k => { if (d[k] === CARD_DEF[k]) d[k] = ''; }); // valeurs par défaut : inutile de les transporter
   ['portfolio', 'site'].forEach(k => { d[k] = String(d[k] || '').replace(/^https:\/\//i, ''); }); // le site remet https://
   const vals = CARD_KEYS.map(k => cardEnc(d[k]));
   while (vals.length && !vals[vals.length - 1]) vals.pop();
-  return cardBase() + '#1~' + vals.join('~');
+  return siteRoot() + '#1~' + vals.join('~');
 }
 const slug = () => fullName().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-function payload(m) { return m === 'contact' ? vcard() : m === 'carte' ? cardURL() : m === 'whatsapp' ? waURL() : P.portfolio; }
-function availableModes() { return ['contact', 'carte', 'whatsapp', 'portfolio'].filter(m => m === 'contact' || m === 'carte' || (m === 'whatsapp' ? !!waNumber() : !!P.portfolio)); }
+function payload(m) { return m === 'contact' ? vcard() : m === 'carte' ? cardURL() : presentationURL(); }
+function availableModes() { return ['contact', 'carte', 'presentation'].filter(m => m !== 'presentation' || !!presentationURL()); }
+// Pictos des onglets
+const ICON = {
+  contact: '<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c1.2-3.8 3.8-6 7-6 2.2 0 4 .9 5.3 2.6"/><path d="M19 14.5v6M16 17.5h6"/></svg>',
+  carte: '<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9.5 7.5h5M9.5 11h3"/></svg>',
+  presentation: '<svg viewBox="0 0 24 24"><path d="M2.5 4h19"/><path d="M4 4v10.5h16V4"/><path d="M12 14.5V18M8 21.5l4-3.5 4 3.5"/><path d="M7.5 11l3-3 2.2 2.2L16.5 6.5"/></svg>'
+};
 
 /* ---------- Dessin du QR (net, noir sur blanc, modules entiers) ---------- */
 qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
@@ -150,51 +149,30 @@ function fitLines(lines, width, max, min = 20) {
 }
 function nameLines() { return [P.prenom || (lang === 'en' ? 'First name' : 'Prénom'), P.nom || (lang === 'en' ? 'Last name' : 'Nom')].map(s => s.toUpperCase()); }
 
-/* ---------- Signature animée : les mots-clés montent un à un ---------- */
-function words() {
-  const raw = (lang === 'en' ? P.motsEN : P.motsFR) || t().kwDefault;
-  return raw.split(',').map(s => s.trim().toUpperCase()).filter(Boolean).slice(0, 5);
-}
-const KW = { key: '', i: 0, timer: null };
-function startKeywords() {
-  const el = $('#kw'), list = words(), key = list.join('|') + el.clientWidth;
-  if (key === KW.key) return;
-  KW.key = key; KW.i = 0; clearInterval(KW.timer);
-  el.style.fontSize = fitLines(list, el.clientWidth, Math.min(30, el.clientWidth * .09)) + 'px';
-  el.innerHTML = '';
-  const show = () => {
-    const old = el.querySelector('b.in');
-    if (old) { old.className = 'out'; setTimeout(() => old.remove(), 500); }
-    const b = document.createElement('b'); b.textContent = list[KW.i % list.length]; KW.i++;
-    el.appendChild(b); void b.offsetWidth; b.className = 'in';
-  };
-  show();
-  if (!REDUCED && list.length > 1) KW.timer = setInterval(show, 2300);
-}
-
 /* ---------- Rendu ---------- */
 function render() {
   document.documentElement.lang = lang;
   const lines = nameLines(), nm = $('#name');
   nm.querySelectorAll('i').forEach((i, k) => { i.textContent = lines[k]; });
   const hasPhoto = !!P.photo, w = nm.clientWidth;
-  // Nom géant, comme sur la piste 01 : une taille commune aux deux lignes, ajustée à la largeur
-  nm.style.fontSize = fitLines(lines, w, Math.min(130, w * .36)) + 'px';
-  $('#role').textContent = P.posteFR || '';
-  $('#role2').textContent = P.posteEN || '';
+  // Poste sous le nom : langue choisie en premier, l'autre en dessous
+  const r1 = lang === 'en' ? (P.posteEN || P.posteFR) : (P.posteFR || P.posteEN);
+  const r2 = lang === 'en' ? (P.posteEN ? P.posteFR : '') : (P.posteFR ? P.posteEN : '');
+  $('#role').textContent = r1 || '';
+  $('#role2').textContent = r2 && r2 !== r1 ? r2 : '';
+  // Nom en grand, une taille commune aux deux lignes : limitée par la largeur ET la hauteur de l'écran (petits téléphones)
+  const room = ($(".hero").clientHeight - $(".poste").offsetHeight - 14) / 1.9; // 2 lignes à .82 + marges
+  nm.style.fontSize = fitLines(lines, w, Math.max(28, Math.min(96, w * .28, innerHeight * .11, room))) + "px";
   document.body.classList.toggle('has-photo', hasPhoto);
   if (hasPhoto) { if ($('#cover').getAttribute('src') !== P.photo) $('#cover').src = P.photo; } else $('#cover').removeAttribute('src');
   $('#ph').textContent = ((P.prenom || '')[0] || '') + ((P.nom || '')[0] || '');
-  $('#ctxBtn').textContent = ctx ? `📍 ${ctx.lieu} · ${dateTxt(ctx.date, lang)}` : t().ctxNone;
-  $('#ctxBtn').classList.toggle('on', !!ctx);
   $('#langBtn').textContent = lang === 'fr' ? 'EN' : 'FR';
   const modes = availableModes(); if (!modes.includes(mode)) mode = 'contact';
-  $('#modes').innerHTML = modes.map(m => `<button data-m="${m}" class="${m === mode ? 'on' : ''}">${t().modes[m]}</button>`).join('');
-  // Appel bilingue, comme sur le modèle validé : la langue choisie en premier, l'autre en dessous
-  $('#cta').textContent = t().cta[mode];
-  $('#cta2').textContent = T[lang === 'fr' ? 'en' : 'fr'].cta[mode];
+  $('#modes').innerHTML = modes.map(m => `<button data-m="${m}" class="${m === mode ? 'on' : ''}" aria-label="${t().modes[m]}" title="${t().modes[m]}" aria-pressed="${m === mode}">${ICON[m]}</button>`).join('');
+  const web = agencySite(), a = $('#web');
+  a.textContent = web.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  if (web) a.href = withHttps(web); else a.removeAttribute('href');
   document.querySelectorAll('[data-t]').forEach(el => { const v = t()[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
-  startKeywords();
   drawQR();
 }
 
@@ -217,7 +195,7 @@ $('#tile').addEventListener('touchend', e => {
 // Toucher le QR l'agrandit sur toute la largeur : plus facile à scanner, surtout pour la fiche complète
 function setZoom(on) {
   $('#stage').classList.toggle('zoom', on); $('#app').classList.toggle('zoomed', on);
-  setTimeout(drawQR, 480);
+  setTimeout(render, 480);
 }
 $('#tile').addEventListener('click', () => { if (swiped) { swiped = false; return; } setZoom(!$('#stage').classList.contains('zoom')); });
 
@@ -260,7 +238,7 @@ document.querySelectorAll('.sheet').forEach(s => {
 });
 
 /* Profil */
-const FIELDS = ['prenom', 'nom', 'posteFR', 'posteEN', 'tel1', 'tel2', 'whatsapp', 'email', 'motsFR', 'motsEN', 'bioFR', 'bioEN', 'portfolio', 'site', 'ville', 'rue'];
+const FIELDS = ['prenom', 'nom', 'posteFR', 'posteEN', 'tel1', 'tel2', 'whatsapp', 'email', 'bioFR', 'bioEN', 'portfolio', 'ville', 'rue'];
 let pendingPhoto;
 function openSettings(welcome) {
   FIELDS.forEach(f => { $('#f-' + f).value = P[f] || ''; });
@@ -304,20 +282,6 @@ $('#setForm').addEventListener('submit', e => {
 });
 $('#setBtn').addEventListener('click', () => openSettings(false));
 
-/* Contexte de la rencontre */
-$('#ctxBtn').addEventListener('click', () => {
-  $('#ctxTitle').textContent = t().ctxTitle; $('#ctxSub').textContent = t().ctxSub;
-  $('#c-lieu').value = ctx ? ctx.lieu : '';
-  $('#ctxChips').innerHTML = t().chips.map(c => `<button type="button">${c}</button>`).join('');
-  render(); open('#sheetCtx');
-});
-$('#ctxChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) $('#c-lieu').value = b.textContent; });
-$('#ctxSave').addEventListener('click', () => {
-  const lieu = $('#c-lieu').value.trim(); if (!lieu) return;
-  ctx = { lieu, date: new Date().toISOString() }; save(K.ctx, ctx); close('#sheetCtx'); render();
-});
-$('#ctxOff').addEventListener('click', () => { ctx = null; localStorage.removeItem(K.ctx); close('#sheetCtx'); render(); });
-
 /* ---------- Partage à distance : fiche .vcf avec photo, WhatsApp ou email ---------- */
 function shareText() {
   const L = [fullName()];
@@ -329,7 +293,7 @@ function shareText() {
   if (waNumber()) L.push(`WhatsApp : https://wa.me/${waNumber().replace(/^\+/, '')}`);
   if (P.email) L.push(P.email);
   if (P.portfolio) L.push(P.portfolio);
-  if (P.site) L.push(P.site);
+  if (agencySite()) L.push(agencySite());
   L.push('', `${t().cardLink} ${cardURL()}`);
   return L.join('\n').trim();
 }
@@ -361,29 +325,27 @@ $('#shareBtn').addEventListener('click', async () => {
 
 /* Carnet de rencontres */
 function carnet() { return load(K.carnet, []); }
+const who = x => [x.prenom, x.nom].filter(Boolean).join(' ');
 function renderCarnet() {
   $('#carTitle').textContent = t().carTitle; $('#carSub').textContent = t().carSub;
   const list = carnet();
   $('#carList').innerHTML = list.length ? list.map(x => {
-    const n = tel(x.tel).replace(/^\+/, '');
-    const msg = lang === 'en' ? `Hi ${x.nom}, it was great meeting you${x.lieu ? ' (' + x.lieu + ')' : ''}. ${P.prenom}, ${P.org}` : `Bonjour ${x.nom}, ravi(e) de notre rencontre${x.lieu ? ' (' + x.lieu + ')' : ''}. ${P.prenom}, ${P.org}`;
-    return `<div class="entry"><b>${escHtml(x.nom)}</b><small>${dateTxt(x.date, lang)}${x.lieu ? ' · ' + escHtml(x.lieu) : ''}${x.note ? ' · ' + escHtml(x.note) : ''}</small>${n ? `<br><a href="https://wa.me/${n}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t().relance}</a>` : ''}</div>`;
+    const n = tel(x.tel).replace(/^\+/, ''), p = x.prenom || x.nom || '';
+    const lieu = x.lieu ? ' (' + x.lieu + ')' : '';
+    const msg = lang === 'en' ? `Hi ${p}, it was great meeting you${lieu}. ${P.prenom}, ${P.org}` : `Bonjour ${p}, ravi(e) de notre rencontre${lieu}. ${P.prenom}, ${P.org}`;
+    return `<div class="entry"><b>${escHtml(who(x))}</b><small>${dateTxt(x.date, lang)}${x.lieu ? ' · ' + escHtml(x.lieu) : ''}${x.note ? ' · ' + escHtml(x.note) : ''}</small>${n ? `<br><a href="https://wa.me/${n}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t().relance}</a>` : ''}</div>`;
   }).join('') : `<p class="empty">${t().empty}</p>`;
 }
 function escHtml(s) { return String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-function openCarnet() { $('#k-lieu').value = ctx ? ctx.lieu : ''; render(); renderCarnet(); open('#sheetCarnet'); }
+function openCarnet() { render(); renderCarnet(); open('#sheetCarnet'); }
 $('#carnetBtn').addEventListener('click', openCarnet);
 $('#carForm').addEventListener('submit', e => {
   e.preventDefault();
-  const list = carnet();
-  list.unshift({ nom: $('#k-nom').value.trim(), tel: $('#k-tel').value.trim(), lieu: $('#k-lieu').value.trim(), note: $('#k-note').value.trim(), date: new Date().toISOString() });
-  save(K.carnet, list); $('#k-nom').value = $('#k-tel').value = $('#k-note').value = ''; renderCarnet();
-});
-$('#carCsv').addEventListener('click', () => {
-  const rows = [['Date', 'Nom', 'Téléphone', 'Lieu', 'Note'], ...carnet().map(x => [new Date(x.date).toLocaleString('fr-FR'), x.nom, x.tel, x.lieu, x.note])];
-  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = 'carnet-rencontres.csv'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
+  const x = { prenom: $('#k-prenom').value.trim(), nom: $('#k-nom').value.trim(), tel: $('#k-tel').value.trim(), lieu: $('#k-lieu').value.trim(), note: $('#k-note').value.trim(), date: new Date().toISOString() };
+  if (!x.prenom && !x.nom) { alert(t().needName); $('#k-prenom').focus(); return; }
+  const list = carnet(); list.unshift(x);
+  // Le lieu reste rempli : pratique pour noter plusieurs personnes au même événement
+  save(K.carnet, list); $('#k-prenom').value = $('#k-nom').value = $('#k-tel').value = $('#k-note').value = ''; renderCarnet();
 });
 
 /* ---------- Démarrage ---------- */

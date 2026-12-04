@@ -1,7 +1,7 @@
 /* Service worker : met toute la carte en cache pour qu'elle s'ouvre sans réseau. */
-const VERSION = 'carte-vivante-v6';
+const VERSION = 'carte-vivante-v8';
 const ASSETS = [
-  './', 'index.html', 'app.js', 'config.js', 'qrcode.min.js', 'manifest.webmanifest', 'gradient.jpg',
+  './', 'index.html', 'app.js', 'config.js', '../agence.js', 'qrcode.min.js', 'manifest.webmanifest', 'gradient.jpg',
   'fonts/McCann-Headline_final.woff2', 'fonts/Inter-Regular.ttf', 'fonts/Inter-Medium.ttf', 'fonts/Inter-Bold.ttf',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];

@@ -20,6 +20,8 @@ function decode(hash) {
   return d.prenom || d.nom ? d : null;
 }
 const D = decode(location.hash);
+const AG = Object.assign({ site: '', presentation: '' }, window.AGENCE);
+const agencySite = () => AG.site || (D && D.site) || '';
 
 /* ---------- Langue : celle du téléphone qui scanne ---------- */
 let lang = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
@@ -27,11 +29,11 @@ const T = {
   fr: { save: 'Enregistrer le contact', saved: 'Contact prêt ✓', call: 'Appeler', mail: 'Email', wa: 'WhatsApp', pf: 'Portfolio',
     about: 'En bref', met: 'Rencontré(e) le', at: '·', hint: 'Rien n\u2019est stocké sur ce site : la fiche va directement dans votre téléphone.',
     waText: (p, l) => `Bonjour ${p}, ravi(e) de notre rencontre${l ? ' (' + l + ')' : ''} ! Voici mon numéro.`,
-    kw: 'Idées, Stratégie, Émotion' },
+    deck: 'Voir la présentation agence', web: 'Site web' },
   en: { save: 'Save contact', saved: 'Contact ready ✓', call: 'Call', mail: 'Email', wa: 'WhatsApp', pf: 'Portfolio',
     about: 'In short', met: 'Met on', at: '·', hint: 'Nothing is stored on this site: the card goes straight to your phone.',
     waText: (p, l) => `Hi ${p}, great to meet you${l ? ' (' + l + ')' : ''}! Here is my number.`,
-    kw: 'Ideas, Strategy, Emotion' }
+    deck: 'See the agency presentation', web: 'Website' }
 };
 const t = () => T[lang];
 
@@ -58,7 +60,7 @@ function vcard() {
   if (wa && wa !== t1 && wa !== t2) L.push(`item1.TEL:${wa}`, 'item1.X-ABLabel:WhatsApp');
   if (wa) L.push(`item2.URL:https://wa.me/${wa.replace(/^\+/, '')}`, 'item2.X-ABLabel:WhatsApp');
   if (D.email) L.push(`EMAIL;TYPE=INTERNET,WORK:${D.email}`);
-  if (D.site) L.push(`URL;TYPE=WORK:${safeUrl(D.site)}`);
+  if (agencySite()) L.push(`URL;TYPE=WORK:${safeUrl(agencySite())}`);
   if (D.portfolio) L.push(`item3.URL:${safeUrl(D.portfolio)}`, 'item3.X-ABLabel:Portfolio');
   L.push(`item4.URL:${location.href}`, 'item4.X-ABLabel:Carte');
   if (D.rue || D.ville || D.pays) L.push(`ADR;TYPE=WORK:;;${esc(D.rue)};${esc(D.ville)};;;${esc(D.pays)}`);
@@ -92,23 +94,6 @@ function fitLines(lines, width, max, min = 20) {
   return s;
 }
 
-/* ---------- Signature animée ---------- */
-const KW = { timer: null, i: 0 };
-function startKeywords() {
-  const el = $('#kw'), raw = (lang === 'en' ? D.motsEN : D.motsFR) || (lang === 'en' ? D.motsFR : D.motsEN) || t().kw;
-  const list = raw.split(',').map(s => s.trim().toUpperCase()).filter(Boolean).slice(0, 5);
-  clearInterval(KW.timer); KW.i = 0; el.innerHTML = '';
-  el.style.fontSize = fitLines(list, el.clientWidth, Math.min(30, el.clientWidth * .09)) + 'px';
-  const show = () => {
-    const old = el.querySelector('b.in');
-    if (old) { old.className = 'out'; setTimeout(() => old.remove(), 500); }
-    const b = document.createElement('b'); b.textContent = list[KW.i++ % list.length];
-    el.appendChild(b); void b.offsetWidth; b.className = 'in';
-  };
-  show();
-  if (!REDUCED && list.length > 1) KW.timer = setInterval(show, 2300);
-}
-
 /* ---------- Icônes ---------- */
 const ICON = {
   wa: '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>',
@@ -126,7 +111,8 @@ function render() {
   $('#role').textContent = first; $('#role2').textContent = second && second !== first ? second : '';
   const lines = [D.prenom, D.nom].filter(Boolean).map(s => s.toUpperCase()), nm = $('#name');
   nm.querySelectorAll('span').forEach((s, k) => { s.style.display = lines[k] ? '' : 'none'; s.firstChild.textContent = lines[k] || ''; });
-  nm.style.fontSize = fitLines(lines, nm.clientWidth, Math.min(130, nm.clientWidth * .36)) + 'px';
+  // Nom limité par la largeur ET la hauteur de l'écran (petits téléphones)
+  nm.style.fontSize = fitLines(lines, nm.clientWidth, Math.min(96, nm.clientWidth * .28, innerHeight * .11)) + 'px';
   $('#ph').textContent = ((D.prenom || '')[0] || '') + ((D.nom || '')[0] || '');
   const md = metDate(lang);
   $('#met').innerHTML = D.lieu ? `${t().met} ${md ? '<b>' + md + '</b> ' : ''}${t().at} <b>${escHtml(D.lieu)}</b>` : '';
@@ -144,10 +130,15 @@ function render() {
   $('#bio').textContent = bio || ''; $('#bio2').textContent = bio2 && bio2 !== bio ? bio2 : '';
   $('#org').textContent = D.org;
   $('#adr').textContent = [D.rue, D.ville, D.pays].filter(Boolean).join(', ');
-  $('#web').innerHTML = D.site ? `<a href="${escHtml(safeUrl(D.site))}" target="_blank" rel="noopener">${escHtml(D.site.replace(/^https?:\/\//, ''))}</a>` : '';
+  const web = agencySite();
+  $('#web').hidden = !web;
+  if (web) { $('#web').href = safeUrl(web); $('#webLbl').textContent = t().web; $('#webTxt').textContent = web.replace(/^https?:\/\//i, '').replace(/\/$/, '') + ' ↗'; }
+  // Présentation agence : fichier à la racine du site ou lien complet (agence.js)
+  const deck = AG.presentation ? new URL(AG.presentation, location.href).href : '';
+  $('#deck').hidden = !deck;
+  if (deck) { $('#deck').href = deck; $('#deckLbl').textContent = t().deck; }
   $('#hint').textContent = t().hint;
   document.title = `${fullName()} · ${D.org}`;
-  startKeywords();
 }
 function escHtml(s) { return String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function safeUrl(u) { u = String(u || '').trim(); if (!/^https?:\/\//i.test(u)) u = 'https://' + u; return u; }
