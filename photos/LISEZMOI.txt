@@ -1,0 +1,12 @@
+Photos de la carte en ligne
+===========================
+
+Une photo par collaborateur, au format JPEG, nommée prénom-nom.jpg :
+en minuscules, sans accents, espaces remplacés par des tirets.
+Exemple : Mamadou Diallo -> mamadou-diallo.jpg
+
+Le plus simple : dans l'app, « Mon profil » propose un lien
+« Photo pour la carte en ligne : prenom-nom.jpg » qui télécharge
+la photo au bon nom et au bon format. Il suffit de la déposer ici.
+
+Sans photo, la carte affiche les initiales en grand.

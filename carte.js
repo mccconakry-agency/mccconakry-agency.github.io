@@ -1,0 +1,183 @@
+"use strict";
+/* Carte en ligne — McCANN Conakry
+   Ce que voit la personne qui scanne le QR « Ma carte ».
+   Aucune donnée personnelle n'est stockée sur le site : tout voyage dans le lien lui-même (après le #),
+   que le navigateur n'envoie jamais au serveur. Seules les photos sont dans le dossier photos/. */
+
+const $ = s => document.querySelector(s);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Lecture du lien : #1~prénom~nom~… (même ordre que dans l'app, app/app.js) ---------- */
+const KEYS = ['prenom', 'nom', 'posteFR', 'posteEN', 'tel1', 'tel2', 'whatsapp', 'email', 'portfolio', 'bioFR', 'bioEN',
+  'motsFR', 'motsEN', 'site', 'rue', 'ville', 'pays', 'org', 'lieu', 'date'];
+const DEF = { ville: 'Conakry', pays: 'Guinée', org: 'McCANN Conakry' };
+function decode(hash) {
+  const parts = hash.replace(/^#/, '').split('~');
+  if (parts[0] !== '1') return null;
+  const d = {};
+  KEYS.forEach((k, i) => { try { d[k] = decodeURIComponent((parts[i + 1] || '').replace(/_/g, ' ')); } catch (e) { d[k] = ''; } });
+  Object.keys(DEF).forEach(k => { if (!d[k]) d[k] = DEF[k]; });
+  return d.prenom || d.nom ? d : null;
+}
+const D = decode(location.hash);
+
+/* ---------- Langue : celle du téléphone qui scanne ---------- */
+let lang = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+const T = {
+  fr: { save: 'Enregistrer le contact', saved: 'Contact prêt ✓', call: 'Appeler', mail: 'Email', wa: 'WhatsApp', pf: 'Portfolio',
+    about: 'En bref', met: 'Rencontré(e) le', at: '·', hint: 'Rien n\u2019est stocké sur ce site : la fiche va directement dans votre téléphone.',
+    waText: (p, l) => `Bonjour ${p}, ravi(e) de notre rencontre${l ? ' (' + l + ')' : ''} ! Voici mon numéro.`,
+    kw: 'Idées, Stratégie, Émotion' },
+  en: { save: 'Save contact', saved: 'Contact ready ✓', call: 'Call', mail: 'Email', wa: 'WhatsApp', pf: 'Portfolio',
+    about: 'In short', met: 'Met on', at: '·', hint: 'Nothing is stored on this site: the card goes straight to your phone.',
+    waText: (p, l) => `Hi ${p}, great to meet you${l ? ' (' + l + ')' : ''}! Here is my number.`,
+    kw: 'Ideas, Strategy, Emotion' }
+};
+const t = () => T[lang];
+
+const tel = v => String(v || '').replace(/[^\d+]/g, '');
+const fullName = () => [D.prenom, D.nom].filter(Boolean).join(' ');
+const slug = () => fullName().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const waNum = () => (tel(D.whatsapp) || tel(D.tel1)).replace(/^\+/, '');
+function metDate(l) {
+  const m = /^(\d{4})(\d{2})(\d{2})$/.exec(D.date || ''); if (!m) return '';
+  return new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString(l === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+/* ---------- Fiche contact (.vcf), avec la photo quand elle existe ---------- */
+const esc = v => String(v || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+function fold(line) { const out = [line.slice(0, 75)]; for (let i = 75; i < line.length; i += 74) out.push(' ' + line.slice(i, i + 74)); return out.join('\r\n'); }
+let photoB64 = '';
+function vcard() {
+  const L = ['BEGIN:VCARD', 'VERSION:3.0', `N:${esc(D.nom)};${esc(D.prenom)};;;`, `FN:${esc(fullName())}`, `ORG:${esc(D.org)}`];
+  const title = [D.posteFR, D.posteEN].filter(Boolean).join(' · ');
+  if (title) L.push(`TITLE:${esc(title)}`);
+  const t1 = tel(D.tel1), t2 = tel(D.tel2), wa = tel(D.whatsapp) || t1;
+  if (t1) L.push(`TEL;TYPE=CELL:${t1}`);
+  if (t2) L.push(`TEL;TYPE=CELL:${t2}`);
+  if (wa && wa !== t1 && wa !== t2) L.push(`item1.TEL:${wa}`, 'item1.X-ABLabel:WhatsApp');
+  if (wa) L.push(`item2.URL:https://wa.me/${wa.replace(/^\+/, '')}`, 'item2.X-ABLabel:WhatsApp');
+  if (D.email) L.push(`EMAIL;TYPE=INTERNET,WORK:${D.email}`);
+  if (D.site) L.push(`URL;TYPE=WORK:${safeUrl(D.site)}`);
+  if (D.portfolio) L.push(`item3.URL:${safeUrl(D.portfolio)}`, 'item3.X-ABLabel:Portfolio');
+  L.push(`item4.URL:${location.href}`, 'item4.X-ABLabel:Carte');
+  if (D.rue || D.ville || D.pays) L.push(`ADR;TYPE=WORK:;;${esc(D.rue)};${esc(D.ville)};;;${esc(D.pays)}`);
+  const note = [];
+  if (D.lieu) note.push(`Rencontre · Met: ${D.lieu}${metDate('fr') ? ', ' + metDate('fr') : ''}`);
+  if (D.bioFR) note.push(D.bioFR);
+  if (D.bioEN) note.push(D.bioEN);
+  if (note.length) L.push(`NOTE:${esc(note.join('\n\n'))}`);
+  if (photoB64) L.push(fold('PHOTO;ENCODING=b;TYPE=JPEG:' + photoB64));
+  L.push('END:VCARD');
+  return L.join('\r\n');
+}
+function saveContact() {
+  const v = vcard(), name = (slug() || 'contact') + '.vcf';
+  const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (iOS) {
+    // Sur iPhone, ouvrir la fiche affiche directement l'écran « Créer un contact »
+    location.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(v);
+  } else {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard;charset=utf-8' })); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  $('#saveBtn').classList.add('done'); $('#saveLbl').textContent = t().saved;
+}
+
+/* ---------- Nom ajusté à la largeur ---------- */
+const meas = document.createElement('canvas').getContext('2d');
+function fitLines(lines, width, max, min = 20) {
+  let s = max;
+  for (; s > min; s -= 2) { meas.font = `${s}px "McCANN Headline"`; if (lines.every(l => meas.measureText(l).width <= width)) break; }
+  return s;
+}
+
+/* ---------- Signature animée ---------- */
+const KW = { timer: null, i: 0 };
+function startKeywords() {
+  const el = $('#kw'), raw = (lang === 'en' ? D.motsEN : D.motsFR) || (lang === 'en' ? D.motsFR : D.motsEN) || t().kw;
+  const list = raw.split(',').map(s => s.trim().toUpperCase()).filter(Boolean).slice(0, 5);
+  clearInterval(KW.timer); KW.i = 0; el.innerHTML = '';
+  el.style.fontSize = fitLines(list, el.clientWidth, Math.min(30, el.clientWidth * .09)) + 'px';
+  const show = () => {
+    const old = el.querySelector('b.in');
+    if (old) { old.className = 'out'; setTimeout(() => old.remove(), 500); }
+    const b = document.createElement('b'); b.textContent = list[KW.i++ % list.length];
+    el.appendChild(b); void b.offsetWidth; b.className = 'in';
+  };
+  show();
+  if (!REDUCED && list.length > 1) KW.timer = setInterval(show, 2300);
+}
+
+/* ---------- Icônes ---------- */
+const ICON = {
+  wa: '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>',
+  call: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  pf: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>'
+};
+
+/* ---------- Rendu ---------- */
+function render() {
+  document.documentElement.lang = lang;
+  $('#langBtn').textContent = lang === 'fr' ? 'EN' : 'FR';
+  const first = lang === 'en' ? (D.posteEN || D.posteFR) : (D.posteFR || D.posteEN);
+  const second = lang === 'en' ? (D.posteEN ? D.posteFR : '') : (D.posteFR ? D.posteEN : '');
+  $('#role').textContent = first; $('#role2').textContent = second && second !== first ? second : '';
+  const lines = [D.prenom, D.nom].filter(Boolean).map(s => s.toUpperCase()), nm = $('#name');
+  nm.querySelectorAll('span').forEach((s, k) => { s.style.display = lines[k] ? '' : 'none'; s.firstChild.textContent = lines[k] || ''; });
+  nm.style.fontSize = fitLines(lines, nm.clientWidth, Math.min(130, nm.clientWidth * .36)) + 'px';
+  $('#ph').textContent = ((D.prenom || '')[0] || '') + ((D.nom || '')[0] || '');
+  const md = metDate(lang);
+  $('#met').innerHTML = D.lieu ? `${t().met} ${md ? '<b>' + md + '</b> ' : ''}${t().at} <b>${escHtml(D.lieu)}</b>` : '';
+  $('#met').classList.toggle('on', !!D.lieu);
+  $('#saveLbl').textContent = $('#saveBtn').classList.contains('done') ? t().saved : t().save;
+  const acts = [];
+  if (waNum()) acts.push(`<a href="https://wa.me/${waNum()}?text=${encodeURIComponent(t().waText(D.prenom, D.lieu))}" target="_blank" rel="noopener">${ICON.wa}${t().wa}</a>`);
+  if (tel(D.tel1)) acts.push(`<a href="tel:${tel(D.tel1)}">${ICON.call}${t().call}</a>`);
+  if (D.email) acts.push(`<a href="mailto:${encodeURIComponent(D.email).replace('%40', '@')}">${ICON.mail}${t().mail}</a>`);
+  if (D.portfolio) acts.push(`<a href="${escHtml(safeUrl(D.portfolio))}" target="_blank" rel="noopener">${ICON.pf}${t().pf}</a>`);
+  $('#row').innerHTML = acts.join(''); $('#row').style.setProperty('--n', Math.max(acts.length, 1));
+  const bio = lang === 'en' ? (D.bioEN || D.bioFR) : (D.bioFR || D.bioEN);
+  const bio2 = lang === 'en' ? (D.bioEN ? D.bioFR : '') : (D.bioFR ? D.bioEN : '');
+  $('#aboutTitle').textContent = t().about; $('#aboutTitle').hidden = !bio;
+  $('#bio').textContent = bio || ''; $('#bio2').textContent = bio2 && bio2 !== bio ? bio2 : '';
+  $('#org').textContent = D.org;
+  $('#adr').textContent = [D.rue, D.ville, D.pays].filter(Boolean).join(', ');
+  $('#web').innerHTML = D.site ? `<a href="${escHtml(safeUrl(D.site))}" target="_blank" rel="noopener">${escHtml(D.site.replace(/^https?:\/\//, ''))}</a>` : '';
+  $('#hint').textContent = t().hint;
+  document.title = `${fullName()} · ${D.org}`;
+  startKeywords();
+}
+function escHtml(s) { return String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function safeUrl(u) { u = String(u || '').trim(); if (!/^https?:\/\//i.test(u)) u = 'https://' + u; return u; }
+
+/* ---------- Photo : photos/prenom-nom.jpg, sinon les initiales ---------- */
+function loadPhoto() {
+  const img = $('#cover');
+  img.onerror = () => document.body.classList.add('no-photo');
+  img.onload = () => {
+    try {
+      const s = Math.min(1, 400 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      photoB64 = c.toDataURL('image/jpeg', .8).split(',')[1];
+    } catch (e) { }
+  };
+  img.src = `photos/${slug()}.jpg`;
+}
+
+/* ---------- Démarrage ---------- */
+(async () => {
+  if (!D) { document.body.classList.remove('play'); $('#empty').hidden = false; return; }
+  $('#card').hidden = false;
+  loadPhoto();
+  try { await Promise.all([document.fonts.load('40px "McCANN Headline"'), document.fonts.load('700 15px Inter')]); } catch (e) { }
+  render();
+  const b = document.body; b.classList.remove('play'); void b.offsetWidth; if (!REDUCED) b.classList.add('play');
+  setTimeout(() => b.classList.remove('play'), 3000);
+})();
+$('#saveBtn').addEventListener('click', saveContact);
+$('#langBtn').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; render(); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => D && render(), 150); });
+addEventListener('hashchange', () => location.reload());
