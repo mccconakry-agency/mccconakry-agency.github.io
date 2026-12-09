@@ -11,5 +11,5 @@ window.AGENCE = {
   detail: 'presentation-detaillee/',          // présentation détaillée (page web interactive)
   // Hébergeur photo (Cloudinary, compte gratuit) : chaque collègue met sa photo en ligne depuis l'app.
   // cloud = « Cloud name » du compte, preset = nom du « upload preset » non signé. Vides = photos/prenom-nom.jpg déposées par l'administrateur.
-  photos: { cloud: '', preset: '' }
+  photos: { cloud: 'ztw05e17', preset: 'cartes_mccann' }
 };
