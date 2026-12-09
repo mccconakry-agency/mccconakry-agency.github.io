@@ -1,5 +1,5 @@
 /* Service worker : met toute la carte en cache pour qu'elle s'ouvre sans réseau. */
-const VERSION = 'carte-vivante-v11';
+const VERSION = 'carte-vivante-v12';
 const ASSETS = [
   './', 'index.html', 'app.js', 'config.js', '../agence.js', 'qrcode.min.js', 'manifest.webmanifest', 'gradient.jpg',
   'fonts/McCann-Headline_final.woff2', 'fonts/Inter-Regular.ttf', 'fonts/Inter-Medium.ttf', 'fonts/Inter-Bold.ttf',

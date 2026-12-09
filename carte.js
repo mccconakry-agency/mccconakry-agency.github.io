@@ -9,7 +9,7 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Lecture du lien : #1~prénom~nom~… (même ordre que dans l'app, app/app.js) ---------- */
 const KEYS = ['prenom', 'nom', 'posteFR', 'posteEN', 'tel1', 'tel2', 'whatsapp', 'email', 'portfolio', 'bioFR', 'bioEN',
-  'motsFR', 'motsEN', 'site', 'rue', 'ville', 'pays', 'org', 'lieu', 'date'];
+  'motsFR', 'motsEN', 'site', 'rue', 'ville', 'pays', 'org', 'lieu', 'date', 'photo'];
 const DEF = { ville: 'Conakry', pays: 'Guinée', org: 'McCANN Conakry' };
 function decode(hash) {
   const parts = hash.replace(/^#/, '').split('~');
@@ -20,7 +20,7 @@ function decode(hash) {
   return d.prenom || d.nom ? d : null;
 }
 const D = decode(location.hash);
-const AG = Object.assign({ site: '', email: '', presentation: '' }, window.AGENCE);
+const AG = Object.assign({ site: '', email: '', presentation: '', photos: {} }, window.AGENCE);
 const agencySite = () => AG.site || (D && D.site) || '';
 
 /* ---------- Langue : celle du téléphone qui scanne ---------- */
@@ -65,7 +65,7 @@ function vcard() {
   L.push(`item4.URL:${location.href}`, 'item4.X-ABLabel:Carte');
   if (D.rue || D.ville || D.pays) L.push(`ADR;TYPE=WORK:;;${esc(D.rue)};${esc(D.ville)};;;${esc(D.pays)}`);
   const note = [];
-  if (D.lieu) note.push(`Rencontre · Met: ${D.lieu}${metDate('fr') ? ', ' + metDate('fr') : ''}`);
+  if (D.lieu || D.date) note.push(`Rencontré(e) le ${metDate('fr') || '…'}${D.lieu ? ' (' + D.lieu + ')' : ''} · Met on ${metDate('en') || '…'}`);
   if (D.bioFR) note.push(D.bioFR);
   if (D.bioEN) note.push(D.bioEN);
   if (note.length) L.push(`NOTE:${esc(note.join('\n\n'))}`);
@@ -115,8 +115,9 @@ function render() {
   nm.style.fontSize = fitLines(lines, nm.clientWidth, Math.min(76, nm.clientWidth * .22, innerHeight * .085)) + 'px';
   $('#ph').textContent = ((D.prenom || '')[0] || '') + ((D.nom || '')[0] || '');
   const md = metDate(lang);
-  $('#met').innerHTML = D.lieu ? `${t().met} ${md ? '<b>' + md + '</b> ' : ''}${t().at} <b>${escHtml(D.lieu)}</b>` : '';
-  $('#met').classList.toggle('on', !!D.lieu);
+  // Date de la rencontre : le jour où le QR « Ma carte » a été montré (ajoutée par l'app dans le lien)
+  $('#met').innerHTML = md ? `${t().met} <b>${md}</b>${D.lieu ? ' ' + t().at + ' <b>' + escHtml(D.lieu) + '</b>' : ''}` : '';
+  $('#met').classList.toggle('on', !!md);
   $('#saveLbl').textContent = $('#saveBtn').classList.contains('done') ? t().saved : t().save;
   const acts = [];
   if (waNum()) acts.push(`<a href="https://wa.me/${waNum()}?text=${encodeURIComponent(t().waText(D.prenom, D.lieu))}" target="_blank" rel="noopener">${ICON.wa}${t().wa}</a>`);
@@ -161,7 +162,13 @@ function loadPhoto() {
       photoB64 = c.toDataURL('image/jpeg', .8).split(',')[1];
     } catch (e) { }
   };
-  img.src = `photos/${slug()}.jpg`;
+  // 1. photo mise en ligne depuis l'app (hébergeur photo, agence.js) ; 2. sinon photos/prenom-nom.jpg ; 3. sinon les initiales
+  const local = `photos/${slug()}.jpg`, id = String(D.photo || '').replace(/[^\w\/.-]/g, '');
+  img.crossOrigin = 'anonymous';
+  if (id && AG.photos && AG.photos.cloud) {
+    img.onerror = () => { img.onerror = () => document.body.classList.add('no-photo'); img.src = local; };
+    img.src = `https://res.cloudinary.com/${encodeURIComponent(AG.photos.cloud)}/image/upload/c_fill,g_face,w_900,h_1125,q_auto/${id}`;
+  } else img.src = local;
 }
 
 /* ---------- Démarrage ---------- */

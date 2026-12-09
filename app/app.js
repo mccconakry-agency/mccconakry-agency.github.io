@@ -4,9 +4,9 @@
    les données restent dans le téléphone (localStorage). */
 
 const K = { profil: 'carte.profil', carnet: 'carte.carnet', lang: 'carte.lang' };
-const AG = Object.assign({ site: '', presentation: '' }, window.AGENCE);
+const AG = Object.assign({ site: '', presentation: '', photos: {} }, window.AGENCE);
 const $ = s => document.querySelector(s);
-const BIO_MAX = 100;
+const BIO_MAX = 700; // bio FR + EN au total (la bio voyage dans le lien de la carte : au-delà, le QR « Ma carte » devient trop dense)
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -84,10 +84,11 @@ function vcard(photoB64) {
   if (agencySite()) L.push(`URL;TYPE=WORK:${withHttps(agencySite())}`);
   if (P.portfolio) L.push(`item3.URL:${P.portfolio}`, 'item3.X-ABLabel:Portfolio');
   if (P.rue || P.ville || P.pays) L.push(`ADR;TYPE=WORK:;;${esc(P.rue)};${esc(P.ville)};;;${esc(P.pays)}`);
-  const note = [];
-  if (P.bioFR) note.push(P.bioFR);
-  if (P.bioEN) note.push(P.bioEN);
-  if (note.length) L.push(`NOTE:${esc(note.join('\n\n'))}`);
+  // Note : date de la rencontre (le jour où le QR est montré). La bio (jusqu'à 700 caractères) ne va que dans la fiche
+  // envoyée à distance (.vcf) et sur la carte en ligne : dans le QR hors ligne, elle le rendrait illisible.
+  const note = [meetNote()];
+  if (photoB64 !== undefined) { if (P.bioFR) note.push(P.bioFR); if (P.bioEN) note.push(P.bioEN); }
+  L.push(`NOTE:${esc(note.join('\n\n'))}`);
   // La photo ne tient pas dans un QR : elle n'est ajoutée qu'à la fiche envoyée à distance (.vcf)
   if (photoB64 !== undefined) L.push(`item4.URL:${cardURL()}`, 'item4.X-ABLabel:Carte');
   if (photoB64) L.push(fold('PHOTO;ENCODING=b;TYPE=JPEG:' + photoB64));
@@ -100,13 +101,19 @@ function fold(line) { const out = [line.slice(0, 75)]; for (let i = 75; i < line
    Le site (dossier parent de l'app) n'enregistre rien : le navigateur n'envoie jamais la partie après # au serveur.
    Format : #1~prénom~nom~… dans l'ordre de CARD_KEYS (le même que KEYS dans ../carte.js). */
 const CARD_KEYS = ['prenom', 'nom', 'posteFR', 'posteEN', 'tel1', 'tel2', 'whatsapp', 'email', 'portfolio', 'bioFR', 'bioEN',
-  'motsFR', 'motsEN', 'site', 'rue', 'ville', 'pays', 'org', 'lieu', 'date'];
+  'motsFR', 'motsEN', 'site', 'rue', 'ville', 'pays', 'org', 'lieu', 'date', 'photo'];
 const CARD_DEF = { ville: 'Conakry', pays: 'Guinée', org: 'McCANN Conakry' };
 const cardEnc = v => encodeURIComponent(String(v || '')).replace(/%(2B|40|3A|2F|2C)/g, decodeURIComponent).replace(/~/g, '%7E').replace(/_/g, '%5F').replace(/%20/g, '_');
+// Date de la rencontre = le jour où le QR est montré (AAAAMMJJ dans le lien, en toutes lettres dans la fiche)
+const today = () => { const n = new Date(); return '' + n.getFullYear() + String(n.getMonth() + 1).padStart(2, '0') + String(n.getDate()).padStart(2, '0'); };
+const longDate = l => new Date().toLocaleDateString(l === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const meetNote = () => `Rencontré(e) le ${longDate('fr')} · Met on ${longDate('en')}`;
 function cardURL() {
   const d = Object.assign({}, P);
   // Champs retirés (signature, site perso, lieu de rencontre) : places gardées vides pour rester compatible avec les liens déjà partagés
-  ['motsFR', 'motsEN', 'site', 'lieu', 'date'].forEach(k => { d[k] = ''; });
+  ['motsFR', 'motsEN', 'site', 'lieu'].forEach(k => { d[k] = ''; });
+  d.date = today();
+  d.photo = P.photoId || ''; // photo mise en ligne depuis l'app (hébergeur photo, voir agence.js)
   Object.keys(CARD_DEF).forEach(k => { if (d[k] === CARD_DEF[k]) d[k] = ''; }); // valeurs par défaut : inutile de les transporter
   ['portfolio', 'site'].forEach(k => { d[k] = String(d[k] || '').replace(/^https:\/\//i, ''); }); // le site remet https://
   const vals = CARD_KEYS.map(k => cardEnc(d[k]));
@@ -248,7 +255,11 @@ function openSettings(welcome) {
   photoLink();
   counts(); render(); open('#sheetSet');
 }
-function counts() { ['bioFR', 'bioEN'].forEach(f => { const n = $('#f-' + f).value.length, c = $('#c-' + f); c.textContent = `${n} / ${BIO_MAX}`; c.className = 'count' + (n > BIO_MAX ? ' over' : ''); }); }
+// Compteur commun : FR + EN = 700 caractères au total
+function counts() {
+  const n = $('#f-bioFR').value.length + $('#f-bioEN').value.length;
+  ['bioFR', 'bioEN'].forEach(f => { const c = $('#c-' + f); c.textContent = `FR + EN : ${n} / ${BIO_MAX}`; c.className = 'count' + (n > BIO_MAX ? ' over' : ''); });
+}
 $('#f-bioFR').addEventListener('input', counts); $('#f-bioEN').addEventListener('input', counts);
 function resizeImage(src, max, q) {
   return new Promise((res, rej) => {
@@ -262,11 +273,37 @@ function resizeImage(src, max, q) {
     img.onerror = rej; img.src = src;
   });
 }
-// Photo pour la carte en ligne : fichier prénom-nom.jpg à déposer par l'administrateur dans le dossier photos/ du site
+/* Photo de la carte en ligne.
+   Avec l'hébergeur photo configuré (agence.js → photos) : la photo du profil est mise en ligne depuis l'app,
+   et son identifiant voyage dans le lien de la carte. Sinon : fichier prénom-nom.jpg à envoyer à l'administrateur. */
+const photoHost = () => (AG.photos && AG.photos.cloud && AG.photos.preset) ? AG.photos : null;
+let photoBusy = false;
+async function uploadPhoto() {
+  const h = photoHost();
+  if (!h || !P.photo || !P.photoPending || photoBusy || !navigator.onLine) return;
+  photoBusy = true; photoLink();
+  try {
+    const fd = new FormData();
+    fd.append('file', P.photo); fd.append('upload_preset', h.preset);
+    const r = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(h.cloud)}/image/upload`, { method: 'POST', body: fd });
+    const j = await r.json();
+    if (!r.ok || !j.public_id) throw new Error((j.error && j.error.message) || r.status);
+    P.photoId = `v${j.version}/${j.public_id}`; P.photoPending = false;
+    save(K.profil, P);
+  } catch (e) { P.photoError = String(e.message || e); }
+  photoBusy = false; photoLink(); render();
+}
+addEventListener('online', uploadPhoto);
 function photoLink() {
   const el = $('#photoDl');
   if (!P.photo || !slug()) { el.textContent = ''; return; }
-  el.innerHTML = `${t().photoSite} <a href="${P.photo}" download="${slug()}.jpg">${slug()}.jpg</a>`;
+  if (!photoHost()) { el.innerHTML = `${t().photoSite} <a href="${P.photo}" download="${slug()}.jpg">${slug()}.jpg</a>`; return; }
+  const fr = lang !== 'en';
+  if (photoBusy) el.textContent = fr ? 'Mise en ligne de la photo…' : 'Uploading your photo…';
+  else if (P.photoPending) {
+    el.innerHTML = (fr ? 'Photo pas encore en ligne (connexion ?). ' : 'Photo not online yet (connection?). ') + `<a href="#" id="photoRetry">${fr ? 'Réessayer' : 'Retry'}</a>`;
+    $('#photoRetry').onclick = e => { e.preventDefault(); uploadPhoto(); };
+  } else el.textContent = fr ? 'Photo en ligne ✓ : elle s’affiche sur votre carte.' : 'Photo online ✓: it shows on your card.';
 }
 $('#f-photo').addEventListener('change', async e => {
   const file = e.target.files[0]; if (!file) return;
@@ -276,9 +313,9 @@ $('#f-photo').addEventListener('change', async e => {
 $('#setForm').addEventListener('submit', e => {
   e.preventDefault();
   FIELDS.forEach(f => { P[f] = $('#f-' + f).value.trim(); });
-  P.bioFR = P.bioFR.slice(0, BIO_MAX); P.bioEN = P.bioEN.slice(0, BIO_MAX);
-  if (pendingPhoto !== undefined) P.photo = pendingPhoto;
-  if (save(K.profil, P)) { close('#sheetSet'); render(); playIntro(); }
+  P.bioFR = P.bioFR.slice(0, BIO_MAX); P.bioEN = P.bioEN.slice(0, Math.max(0, BIO_MAX - P.bioFR.length));
+  if (pendingPhoto !== undefined) { P.photo = pendingPhoto; P.photoPending = !!pendingPhoto; if (!pendingPhoto) P.photoId = ''; }
+  if (save(K.profil, P)) { close('#sheetSet'); render(); playIntro(); uploadPhoto(); }
 });
 $('#setBtn').addEventListener('click', () => openSettings(false));
 
@@ -354,5 +391,8 @@ let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTime
   try { await Promise.all([document.fonts.load('40px "McCANN Headline"'), document.fonts.load('700 15px Inter')]); } catch (e) { }
   render();
   if (!P.prenom) { endIntro(); openSettings(true); } else playIntro();
+  // Photo choisie alors que l'hébergeur n'était pas encore branché, ou envoi interrompu : on réessaie
+  if (P.photo && !P.photoId && photoHost()) { P.photoPending = true; }
+  uploadPhoto();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => { });
 })();

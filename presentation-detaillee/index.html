@@ -31,6 +31,11 @@ body.ready .ui{opacity:1}
 body.menu-open .burger i:first-child{top:8px;transform:rotate(45deg)}body.menu-open .burger i:last-child{top:8px;transform:rotate(-45deg)}
 .ui__logo{height:18px;width:auto;color:#fff}
 .ui__count{font-family:"McCann Headline";font-size:18px;letter-spacing:.02em}
+/* bouton Partager (ajouté pour la carte de visite) */
+.ui__right{display:flex;align-items:center;gap:16px}
+.ui__share{display:inline-flex;align-items:center;gap:6px;font-family:"McCann Headline";text-transform:uppercase;font-size:15px;letter-spacing:.04em;line-height:1;border:1.5px solid currentColor;border-radius:99px;padding:.45em .85em .35em;transition:transform .2s}
+.ui__share svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:-.15em}
+.ui__share:active{transform:scale(.92)}
 .progress{position:fixed;left:0;bottom:0;height:3px;background:#fff;mix-blend-mode:difference;z-index:50;width:0;transition:width .6s var(--ease)}
 /* menu (mccann.com) */
 #menu{position:fixed;inset:0;z-index:40;background:var(--white);color:var(--black);transform:translateY(-100%);transition:transform .7s var(--ease);padding:90px var(--pad) 40px;overflow:auto}
@@ -257,7 +262,10 @@ body.go .hero,body.go .hero *{animation-play-state:running!important}
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
     <button id="home" aria-label="Retour au début"><svg class="ui__logo" viewBox="0 0 1825 437" aria-label="McCann" role="img"><path d="M0 4.28125H158.317L197.443 223.105L237.777 4.28125H393.639V432.164H281.786L283.623 181.551L231.057 432.164H160.154L107.588 181.551L109.425 432.164H0V4.28125Z" fill="currentColor"/><path d="M545.237 436.441C460.881 436.441 404.652 380.816 404.652 283.02C404.652 185.224 461.498 130.203 547.691 130.203C564.807 130.203 584.363 133.865 594.758 140.598V242.673C584.363 231.057 573.364 224.941 556.249 224.941C528.738 224.941 507.961 246.952 507.961 284.845C507.961 322.737 528.738 345.365 556.249 345.365C572.747 345.365 583.76 340.469 594.758 330.087V426.059C580.701 433.396 563.586 436.455 545.25 436.455L545.237 436.441Z" fill="currentColor"/><path d="M787.906 436.44C679.098 436.44 607.578 357.584 607.578 218.22C607.578 78.8565 680.332 0 790.964 0C816.02 0 839.869 4.89584 858.808 14.6741V138.76C844.134 123.482 828.24 113.704 802.567 113.704C759.778 113.704 729.21 150.993 729.21 219.454C729.21 287.915 759.778 325.204 804.391 325.204C828.226 325.204 845.341 317.264 858.795 303.193V421.78C839.238 432.779 814.169 436.454 787.893 436.454L787.906 436.44Z" fill="currentColor"/><path d="M868.602 432.164L952.958 4.28125H1109.44L1194.41 432.164H1073.99L1064.81 371.04H989.629L979.851 432.164H868.602ZM1051.37 283.626L1027.54 127.147L1003.08 283.626H1051.37Z" fill="currentColor"/><path d="M1204.18 4.28125H1329.49L1399.17 220.047L1394.89 4.28125H1504.92V432.164H1382.67L1309.93 205.386L1313.6 432.164H1204.18V4.28125Z" fill="currentColor"/><path d="M1523.27 4.28125H1648.58L1718.26 220.047L1713.98 4.28125H1824.01V432.164H1701.76L1629.02 205.386L1632.69 432.164H1523.27V4.28125Z" fill="currentColor"/></svg></button>
   </div>
-  <span class="ui__count" id="count">01 / 35</span>
+  <div class="ui__right">
+    <button class="ui__share" id="shareDeck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H5v10h14V11h-3"/></svg><span id="shareLbl">Partager</span></button>
+    <span class="ui__count" id="count">01 / 35</span>
+  </div>
 </header>
 <nav id="menu" aria-label="Sommaire"><ol><li><button data-go="0"><small>01</small>Intro</button></li><li><button data-go="1"><small>02</small>Conviction</button></li><li><button data-go="2"><small>03</small>En bref</button></li><li><button data-go="3"><small>04</small>Mission</button></li><li><button data-go="4"><small>05</small>Valeurs</button></li><li><button data-go="5"><small>06</small>01 — Notre philosophie</button></li><li><button data-go="6"><small>07</small>Truth Well Told</button></li><li><button data-go="7"><small>08</small>La vérité en action</button></li><li><button data-go="8"><small>09</small>Les 3 C</button></li><li><button data-go="9"><small>10</small>Expertises</button></li><li><button data-go="10"><small>11</small>Pourquoi nous</button></li><li><button data-go="11"><small>12</small>02 — Nos références</button></li><li><button data-go="12"><small>13</small>Clients</button></li><li><button data-go="13"><small>14</small>Les cas clients</button></li><li><button data-go="29"><small>30</small>03 — Nos distinctions</button></li><li><button data-go="30"><small>31</small>Les films primés</button></li><li><button data-go="33"><small>34</small>Et maintenant ?</button></li><li><button data-go="34"><small>35</small>Merci</button></li></ol></nav>
 <main id="deck">
@@ -768,6 +776,19 @@ body.go .hero,body.go .hero *{animation-play-state:running!important}
   if (start > 0) { slides[start].scrollIntoView(); body.classList.add("ready"); }
   else (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => { body.classList.add("go"); setTimeout(() => body.classList.add("ready"), 4300); }));
   if (start > 0) body.classList.add("go");
+})();
+</script>
+<script>
+/* Partager la présentation : menu de partage du téléphone (WhatsApp, Mail, Messages…), sinon copie du lien */
+(() => {
+  const b = document.getElementById("shareDeck"), lbl = document.getElementById("shareLbl");
+  b.onclick = async () => {
+    const url = location.origin + location.pathname;
+    const data = { title: "McCANN Conakry — Présentation agence 2026", text: "La présentation de McCANN Conakry", url };
+    if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(url); lbl.textContent = "Lien copié ✓"; setTimeout(() => (lbl.textContent = "Partager"), 2000); }
+    catch (e) { window.open("https://wa.me/?text=" + encodeURIComponent(data.text + " : " + url), "_blank", "noopener"); }
+  };
 })();
 </script>
 </body>

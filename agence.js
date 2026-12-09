@@ -6,5 +6,8 @@ window.AGENCE = {
   adresse: 'Conakry, Guinée',                  // adresse de l'agence (pied de page de la présentation)
   presentation: 'presentation.html',           // page « Présentation agence » (vidéo + présentation détaillée). Vide = onglet et bouton masqués.
   film: 'video/mccann-conakry-film-2026.mp4',  // présentation vidéo
-  detail: 'presentation-detaillee/'           // présentation détaillée (page web interactive). Vide = « Bientôt disponible ».
+  detail: 'presentation-detaillee/',          // présentation détaillée (page web interactive)
+  // Hébergeur photo (Cloudinary, compte gratuit) : chaque collègue met sa photo en ligne depuis l'app.
+  // cloud = « Cloud name » du compte, preset = nom du « upload preset » non signé. Vides = photos/prenom-nom.jpg déposées par l'administrateur.
+  photos: { cloud: '', preset: '' }
 };

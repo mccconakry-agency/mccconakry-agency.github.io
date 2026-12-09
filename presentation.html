@@ -3,317 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#1d6fd6">
 <meta name="description" content="Présentation agence · McCANN Conakry">
 <link rel="icon" href="app/icons/icon-192.png">
 <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
 <title>Présentation agence · McCANN Conakry</title>
 <style>
-  @font-face { font-family: "McCANN Headline"; src: url(app/fonts/McCann-Headline_final.woff2) format("woff2"); font-display: block; }
-  @font-face { font-family: Inter; font-weight: 400; src: url(app/fonts/Inter-Regular.ttf) format("truetype"); font-display: swap; }
   @font-face { font-family: Inter; font-weight: 700; src: url(app/fonts/Inter-Bold.ttf) format("truetype"); font-display: swap; }
 
-  /* Même langage que la carte : noir et blanc (charte McCANN 2025), McCANN Headline + Inter */
-  :root { --line: rgba(255,255,255,.4); --ease: cubic-bezier(.7,0,.2,1); --out: cubic-bezier(.2,.85,.25,1); }
+  /* Minimaliste : le logo, deux onglets, le contenu. Fond dégradé McCANN (charte 2025, texte blanc uniquement). */
+  :root { --out: cubic-bezier(.2,.85,.25,1); --glass: rgba(0,23,71,.28); --edge: rgba(255,255,255,.35); }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { background: #000; scroll-behavior: smooth; }
-  body { margin: 0; background: #000; color: #fff; font: 400 15px/1.45 Inter, -apple-system, Helvetica, sans-serif; -webkit-tap-highlight-color: transparent; }
-  a { color: inherit; }
+  html { background: #001747; }
+  body { margin: 0; min-height: 100svh; color: #fff; font: 700 14px/1.3 Inter, -apple-system, Helvetica, sans-serif; -webkit-tap-highlight-color: transparent;
+    background: #001747 url(img/gradient-v.jpg) center / cover no-repeat fixed; display: flex; flex-direction: column; }
+  @media (min-aspect-ratio: 1/1) { body { background-image: url(img/gradient-h.jpg); } }
   button { font: inherit; color: inherit; cursor: pointer; }
-  .hl { font-family: "McCANN Headline", Impact, sans-serif; font-weight: normal; text-transform: uppercase; line-height: .82; letter-spacing: 0; }
-  .wrap { max-width: 720px; margin: 0 auto; min-height: 100svh; display: flex; flex-direction: column;
-    padding: calc(env(safe-area-inset-top) + 10px) 24px calc(env(safe-area-inset-bottom) + 28px); }
 
-  .top { display: flex; align-items: center; gap: 10px; height: 44px; flex: none; }
-  .logo { height: 21px; width: auto; fill: #fff; }
-  .city { font-weight: 700; font-size: 12px; align-self: flex-end; margin-bottom: 11px; }
-  .lang { margin-left: auto; height: 34px; min-width: 40px; border-radius: 99px; border: 1px solid var(--line); background: transparent; font-weight: 700; font-size: 12px; }
+  .top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: calc(env(safe-area-inset-top) + 14px) 18px 12px; max-width: 980px; width: 100%; margin: 0 auto; }
+  .logo { height: 19px; width: auto; fill: #fff; display: block; }
 
-  .head { padding-top: 26px; }
-  .kicker { margin: 0 0 12px; font-weight: 700; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; opacity: .65; }
-  .title { margin: 0 0 0 -.02em; font-size: 56px; }
-  .title span { display: block; white-space: nowrap; overflow: hidden; padding-top: .06em; }
-  .title i { display: block; font-style: normal; }
-  .intro { margin: 14px 0 0; font-size: 15px; opacity: .8; }
+  /* Onglets */
+  .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--edge); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .tab { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border: 0; border-radius: 99px; background: none; font-size: 13.5px; white-space: nowrap; transition: background .3s, color .3s; }
+  .tab svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tab.on { background: #fff; color: #001747; }
+  body.web .logo { display: none; } /* la présentation web a déjà son logo */
+  body.web .top { justify-content: center; }
+  @media (max-width: 400px) { .top { flex-direction: column; align-items: flex-start; } .tabs { align-self: stretch; } .tab { flex: 1; justify-content: center; padding: 0 8px; } }
 
-  /* ---------- Les deux formats ---------- */
-  .opt { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.2); scroll-margin-top: 16px; }
-  .opt.flash .frame { animation: flash 1.4s var(--out); }
-  @keyframes flash { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.9); } 100% { box-shadow: 0 0 0 14px rgba(255,255,255,0); } }
-  .meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-  .num { font-size: 30px; }
-  .meta h2 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.2; }
-  .meta p { margin: 2px 0 0; font-size: 13px; opacity: .65; }
-
-  .frame { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+  /* Panneaux */
+  .panel { flex: 1; display: flex; flex-direction: column; min-height: 0; animation: in .5s var(--out); }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  #pVideo { justify-content: center; align-items: center; padding: 8px 18px calc(env(safe-area-inset-bottom) + 24px); gap: 14px; }
+  .frame { position: relative; width: 100%; max-width: 940px; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 30px 70px rgba(0,10,40,.45); }
   .frame video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
-  /* Vignette vidéo : couverture blanche (logo noir) */
-  .cover { position: absolute; inset: 0; border: 0; padding: 0; background: #fff; color: #000; display: block; text-align: left; }
-  .cover .mark { position: absolute; left: 7%; top: 50%; width: 54%; transform: translateY(-62%); }
-  .cover .mark svg { display: block; width: 100%; height: auto; fill: #000; }
-  .cover .mark b { display: block; text-align: right; font-weight: 700; font-size: clamp(9px, 2.4vw, 15px); letter-spacing: .02em; margin-top: 2%; }
-  .badge { position: absolute; right: 7%; bottom: 12%; width: 18%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; animation: pulse 2.4s var(--ease) infinite; }
-  .cover .badge { background: #000; }
-  .cover .badge::before { content: ""; margin-left: 12%; border-style: solid; border-width: .62em 0 .62em 1.05em; border-color: transparent transparent transparent #fff; font-size: clamp(10px, 3.4vw, 22px); }
-  .tag { position: absolute; left: 7%; bottom: 12%; font-weight: 700; font-size: clamp(10px, 2.6vw, 14px); }
-  /* Vignette présentation détaillée : l'inverse de la vidéo, blanc sur noir */
-  .doc { display: block; border: 1px solid rgba(255,255,255,.35); color: #fff; text-decoration: none; }
-  .doc .words { position: absolute; left: 7%; top: 13%; font-size: clamp(34px, 11vw, 70px); }
-  .doc .badge { background: #fff; }
-  .doc .badge svg { width: 46%; height: 46%; fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .doc.soon { opacity: .55; pointer-events: none; }
-  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+  .sound { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px;
+    border: 0; border-radius: 99px; background: #fff; color: #001747; box-shadow: 0 8px 24px rgba(0,0,0,.35); animation: breathe 2.6s ease-in-out infinite; }
+  .sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.06); } }
 
-  .btns { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 12px; }
-  .go, .share { height: 52px; border-radius: 99px; display: flex; align-items: center; justify-content: center; gap: 9px; font-weight: 700; font-size: 15px; text-decoration: none; }
-  .go { border: 0; background: #fff; color: #000; }
-  .share { border: 1px solid #fff; background: transparent; padding: 0 20px; }
-  .go svg, .share svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .go.off { background: transparent; color: #fff; border: 1px dashed var(--line); font-weight: 500; opacity: .75; pointer-events: none; grid-column: 1 / -1; }
-  .note { margin: 10px 0 0; font-size: 12.5px; opacity: .6; }
+  /* Partager : petit, discret */
+  .share { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 15px; border: 0; border-radius: 99px;
+    background: var(--glass); box-shadow: inset 0 0 0 1px var(--edge); font-size: 13px; transition: transform .25s var(--out); }
+  .share svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .share:active { transform: scale(.94); }
 
-  /* Appel à l'action : léger « souffle » + halo (même effet que sur la carte) */
-  .cta { position: relative; animation: breathe 3s ease-in-out 2.4s infinite; transition: transform .3s var(--out); }
-  .cta::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid #fff; box-shadow: 0 0 16px rgba(255,255,255,.45);
-    opacity: 0; pointer-events: none; animation: ring 3s ease-out 2.4s infinite; }
-  #optPdf .cta, #optPdf .cta::after { animation-delay: 3.9s; }
-  .cta:active, .share:active { animation: none; transform: scale(.95); }
-  .playing .cta { animation: none; } .playing .cta::after { display: none; }
-  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
-  @keyframes ring { 0% { opacity: .9; transform: scale(1); } 75%, 100% { opacity: 0; transform: scale(1.09, 1.5); } }
+  #pWeb { padding: 0 0 env(safe-area-inset-bottom); }
+  #pWeb iframe { flex: 1; width: 100%; border: 0; background: #000; display: block; }
 
-  /* Pied de page : site, adresse, e-mail de contact */
-  .twt { display: block; width: 100%; height: auto; fill: #fff; margin: 44px 0 0; }
-  .foot { margin-top: 26px; border-top: 1px solid rgba(255,255,255,.2); }
-  .frow { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.2); text-decoration: none; }
-  .frow small { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .55; }
-  .frow b { grid-column: 1; font-size: 15.5px; overflow-wrap: anywhere; }
-  .frow::after { content: "\2197"; grid-column: 2; grid-row: 1 / 3; align-self: center; font-weight: 700; opacity: .7; }
-
-  /* Partage sans menu natif (ordinateur) : petite feuille WhatsApp / e-mail / copier */
-  .sheet { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.6); display: flex; align-items: flex-end; justify-content: center; }
-  .panel { width: 100%; max-width: 520px; background: #fff; color: #000; border-radius: 22px 22px 0 0; padding: 22px 20px calc(env(safe-area-inset-bottom) + 18px); animation: up .35s var(--out); }
-  .panel p { margin: 0 0 14px; font-weight: 700; font-size: 16px; }
-  .panel a, .panel button { display: flex; align-items: center; width: 100%; height: 50px; padding: 0 16px; margin-top: 8px; border: 1px solid rgba(0,0,0,.18); border-radius: 14px; background: none; text-decoration: none; font-weight: 700; font-size: 15px; color: #000; }
-  .panel .x { justify-content: center; border: 0; background: #000; color: #fff; margin-top: 14px; }
+  /* Repli du partage sur ordinateur */
+  .sheet { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+  .sheet > div { width: 100%; max-width: 480px; background: #fff; color: #000; border-radius: 20px 20px 0 0; padding: 18px 18px calc(env(safe-area-inset-bottom) + 16px); animation: up .3s var(--out); }
+  .sheet a, .sheet button { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; margin-top: 8px; border: 1px solid rgba(0,0,0,.15); border-radius: 12px; background: none; color: #000; text-decoration: none; font-size: 15px; }
+  .sheet .x { background: #000; color: #fff; border: 0; }
   @keyframes up { from { transform: translateY(100%); } to { transform: none; } }
-
-  /* ---------- Ouverture ---------- */
-  body.play .logo { animation: wipe .6s .1s var(--ease) both; }
-  body.play .city, body.play .lang { animation: fade .5s 1.2s both; }
-  body.play .kicker, body.play .intro { animation: slide .5s .5s var(--out) both; }
-  body.play .title i { animation: rise .7s .5s var(--out) both; }
-  body.play .title span + span i { animation-delay: .63s; }
-  body.play #optVideo .frame { animation: wipeDown .7s .9s var(--ease) both; }
-  body.play #optPdf .frame { animation: wipeDown .7s 1.15s var(--ease) both; }
-  body.play .meta, body.play .btns { animation: slide .5s 1.3s var(--out) both; }
-  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes wipeDown { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes rise { from { transform: translateY(110%); } to { transform: translateY(0); } }
-  @keyframes slide { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { body.play *, .badge, .cta, .cta::after { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .panel, .sound, .sheet > div { animation: none; } }
 </style>
 </head>
-<body class="play">
-<main class="wrap">
-  <header class="top">
-    <svg class="logo" viewBox="486.5 429 947 222" aria-label="McCANN"><path d="M1277.47,650.95h56.74l-1.9-117.61,37.72,117.61h63.4v-221.9h-57.06l2.22,111.9-36.14-111.9h-64.99v221.9ZM1112,650.95h56.74l-1.9-117.61,37.72,117.61h63.4v-221.9h-57.06l2.22,111.9-36.14-111.9h-64.98v221.9ZM1008.98,574.24l12.68-79.88,12.36,79.88h-25.04ZM996.93,650.95l5.07-31.38h38.99l4.76,31.38h62.45l-44.7-221.9h-79.88l-44.38,221.9h57.69ZM935.12,645.56v-61.5c-6.97,7.29-15.85,11.41-28.21,11.41-23.14,0-38.99-19.34-38.99-54.84s15.85-54.84,38.04-54.84c13.31,0,21.56,5.07,29.16,13v-64.35c-9.83-5.07-22.19-7.61-35.19-7.61-57.38,0-95.1,40.89-95.1,113.17s37.09,113.17,93.52,113.17c13.63,0,26.63-1.9,36.77-7.61M796.9,647.78v-49.14c-5.71,5.39-11.41,7.92-19.97,7.92-14.26,0-25.04-11.73-25.04-31.07,0-20.29,10.78-32.02,25.04-32.02,8.88,0,14.58,3.17,19.97,9.19v-52.94c-5.71-3.49-15.85-5.39-24.73-5.39-43.11,0-73.86,28.85-73.86,80.2s30.11,78.62,72.59,78.62c9.51,0,18.7-1.59,25.99-5.39M486.56,650.95h56.74l-.95-129.97,27.26,129.97h36.77l27.26-129.97-.95,129.97h58.01v-221.9h-80.84l-20.92,113.49-20.29-113.49h-82.1v221.9Z"/></svg>
-    <span class="city">Conakry</span>
-    <button class="lang" id="langBtn" aria-label="Langue / Language">EN</button>
-  </header>
+<body>
+<header class="top">
+  <svg class="logo" viewBox="486.5 429 947 222" role="img" aria-label="McCANN"><path d="M1277.47,650.95h56.74l-1.9-117.61,37.72,117.61h63.4v-221.9h-57.06l2.22,111.9-36.14-111.9h-64.99v221.9ZM1112,650.95h56.74l-1.9-117.61,37.72,117.61h63.4v-221.9h-57.06l2.22,111.9-36.14-111.9h-64.98v221.9ZM1008.98,574.24l12.68-79.88,12.36,79.88h-25.04ZM996.93,650.95l5.07-31.38h38.99l4.76,31.38h62.45l-44.7-221.9h-79.88l-44.38,221.9h57.69ZM935.12,645.56v-61.5c-6.97,7.29-15.85,11.41-28.21,11.41-23.14,0-38.99-19.34-38.99-54.84s15.85-54.84,38.04-54.84c13.31,0,21.56,5.07,29.16,13v-64.35c-9.83-5.07-22.19-7.61-35.19-7.61-57.38,0-95.1,40.89-95.1,113.17s37.09,113.17,93.52,113.17c13.63,0,26.63-1.9,36.77-7.61M796.9,647.78v-49.14c-5.71,5.39-11.41,7.92-19.97,7.92-14.26,0-25.04-11.73-25.04-31.07,0-20.29,10.78-32.02,25.04-32.02,8.88,0,14.58,3.17,19.97,9.19v-52.94c-5.71-3.49-15.85-5.39-24.73-5.39-43.11,0-73.86,28.85-73.86,80.2s30.11,78.62,72.59,78.62c9.51,0,18.7-1.59,25.99-5.39M486.56,650.95h56.74l-.95-129.97,27.26,129.97h36.77l27.26-129.97-.95,129.97h58.01v-221.9h-80.84l-20.92,113.49-20.29-113.49h-82.1v221.9Z"/></svg>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" id="tVideo" role="tab"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg><span id="lVideo"></span></button>
+    <button class="tab" id="tWeb" role="tab"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8M12 17v4"/></svg><span id="lWeb"></span></button>
+  </nav>
+</header>
 
-  <section class="head">
-    <p class="kicker" id="kicker"></p>
-    <h1 class="title hl" id="title"><span><i></i></span><span><i></i></span></h1>
-    <p class="intro" id="intro"></p>
-  </section>
-
-  <!-- 01 · Présentation vidéo : un toucher sur « Regarder » lance le film -->
-  <section class="opt" id="optVideo">
-    <div class="meta"><span class="num hl">01</span><div><h2 id="vName"></h2><p id="vSub"></p></div></div>
-    <div class="frame">
-      <video id="film" preload="none" playsinline></video>
-      <button class="cover" id="cover">
-        <span class="mark"><svg viewBox="486.5 429 947 222" aria-hidden="true"><path d="M1277.47,650.95h56.74l-1.9-117.61,37.72,117.61h63.4v-221.9h-57.06l2.22,111.9-36.14-111.9h-64.99v221.9ZM1112,650.95h56.74l-1.9-117.61,37.72,117.61h63.4v-221.9h-57.06l2.22,111.9-36.14-111.9h-64.98v221.9ZM1008.98,574.24l12.68-79.88,12.36,79.88h-25.04ZM996.93,650.95l5.07-31.38h38.99l4.76,31.38h62.45l-44.7-221.9h-79.88l-44.38,221.9h57.69ZM935.12,645.56v-61.5c-6.97,7.29-15.85,11.41-28.21,11.41-23.14,0-38.99-19.34-38.99-54.84s15.85-54.84,38.04-54.84c13.31,0,21.56,5.07,29.16,13v-64.35c-9.83-5.07-22.19-7.61-35.19-7.61-57.38,0-95.1,40.89-95.1,113.17s37.09,113.17,93.52,113.17c13.63,0,26.63-1.9,36.77-7.61M796.9,647.78v-49.14c-5.71,5.39-11.41,7.92-19.97,7.92-14.26,0-25.04-11.73-25.04-31.07,0-20.29,10.78-32.02,25.04-32.02,8.88,0,14.58,3.17,19.97,9.19v-52.94c-5.71-3.49-15.85-5.39-24.73-5.39-43.11,0-73.86,28.85-73.86,80.2s30.11,78.62,72.59,78.62c9.51,0,18.7-1.59,25.99-5.39M486.56,650.95h56.74l-.95-129.97,27.26,129.97h36.77l27.26-129.97-.95,129.97h58.01v-221.9h-80.84l-20.92,113.49-20.29-113.49h-82.1v221.9Z"/></svg><b>CONAKRY</b></span>
-        <span class="tag">0:50</span>
-        <span class="badge" aria-hidden="true"></span>
-      </button>
-    </div>
-    <div class="btns">
-      <button class="go cta" id="vGo"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg><span id="vGoLbl"></span></button>
-      <button class="share" id="vShare"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H5v10h14V11h-3"/></svg><span class="sl"></span></button>
-    </div>
-    <p class="note" id="vNote"></p>
-  </section>
-
-  <!-- 02 · Présentation détaillée : page web interactive (agence.js → detail) -->
-  <section class="opt" id="optPdf">
-    <div class="meta"><span class="num hl">02</span><div><h2 id="pName"></h2><p id="pSub"></p></div></div>
-    <a class="frame doc" id="docThumb" target="_blank" rel="noopener">
-      <span class="words hl" id="docWords"></span>
-      <span class="tag" id="docTag"></span>
-      <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-    </a>
-    <div class="btns">
-      <a class="go cta" id="pGo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><span id="pGoLbl"></span></a>
-      <button class="share" id="pShare"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H5v10h14V11h-3"/></svg><span class="sl"></span></button>
-    </div>
-  </section>
-
-  <svg class="twt" viewBox="96 450 1728 180" role="img" aria-label="TRUTH WELL TOLD™"><path d="M177.9,497.93v130.25h-48.88v-130.25h-33v-46.1h114.88v46.1h-33Z M217.45,451.82h55.68c38.04,0,62.23,20.41,62.23,57.19,0,20.91-8.31,36.28-22.67,45.85l25.7,73.31h-50.64l-18.64-62.98h-3.78v62.98h-47.87v-176.36ZM265.32,494.15v32.75h5.79c10.58,0,16.88-5.79,16.88-16.12s-6.55-16.12-16.88-16.63h-5.79Z M402.11,629.94c-38.29,0-60.46-22.17-60.46-60.97v-117.15h48.88v117.4c0,9.83,5.04,16.12,12.85,16.12s13.1-6.3,13.1-16.12v-117.4h48.88v117.4c0,37.54-24.19,60.72-63.24,60.72Z M552.26,497.93v130.25h-48.88v-130.25h-33v-46.1h114.88v46.1h-33Z M591.81,451.82h48.88v64.5h22.42v-64.5h48.88v176.36h-48.88v-66.51h-22.42v66.51h-48.88v-176.36Z M799.91,451.82l9.32,102.54,14.61-102.54h38.8l14.61,102.54,9.57-102.54h47.36l-26.96,176.36h-52.66l-12.6-100.52-12.6,100.52h-50.14l-26.96-176.36h47.62Z M940.48,451.82h93.72v45.85h-45.1v22.93h42.58v40.81h-42.58v22.67h45.1v44.09h-93.72v-176.36Z M1041.75,451.82h48.62v132.27h43.84v44.09h-92.46v-176.36Z M1141.77,451.82h48.62v132.27h43.84v44.09h-92.46v-176.36Z M1346.33,497.93v130.25h-48.88v-130.25h-33v-46.1h114.88v46.1h-33Z M1445.84,629.94c-40.56,0-67.27-32.5-67.27-89.94s26.71-89.94,67.27-89.94,67.27,32.5,67.27,89.94-26.45,89.94-67.27,89.94ZM1445.84,585.1c11.84,0,18.39-15.62,18.39-44.34s-6.55-44.34-18.39-44.34-18.39,15.62-18.39,44.34,6.8,44.34,18.39,44.34Z M1520.66,451.82h48.62v132.27h43.84v44.09h-92.46v-176.36Z M1620.68,451.82h53.16c45.1,0,73.57,31.74,73.57,88.18s-28.47,88.18-73.57,88.18h-53.16v-176.36ZM1669.3,498.18v85.91h.76c19.65,0,28.47-14.61,28.47-42.83s-8.82-42.83-28.47-43.08h-.76Z M1756.71,462.91h-9.07v-11.08h31.74v11.08h-9.07v33.26h-13.6v-33.26ZM1782.16,451.82h17.89l2.77,25.95,3.02-25.95h18.14v44.34h-11.34l.25-31.49-4.54,31.49h-11.08l-4.28-30.74.25,30.74h-11.08v-44.34Z"/></svg>
-  <footer class="foot">
-    <a class="frow" id="web" target="_blank" rel="noopener" hidden><small id="webLbl"></small><b id="webTxt"></b></a>
-    <a class="frow" id="adrRow" target="_blank" rel="noopener" hidden><small id="adrLbl"></small><b id="adr"></b></a>
-    <a class="frow" id="mailRow" hidden><small id="mailLbl"></small><b id="agMail"></b></a>
-  </footer>
+<!-- Onglet 1 : présentation vidéo, lancée tout de suite -->
+<main class="panel" id="pVideo">
+  <div class="frame">
+    <video id="film" playsinline controls preload="auto"></video>
+    <button class="sound" id="sound" hidden><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span id="lSound"></span></button>
+  </div>
+  <button class="share" id="sVideo"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H5v10h14V11h-3"/></svg><span class="sl"></span></button>
 </main>
 
-<div class="sheet" id="sheet" hidden>
-  <div class="panel" role="dialog" aria-modal="true">
-    <p id="shTitle"></p>
-    <a id="shWa" target="_blank" rel="noopener">WhatsApp</a>
-    <a id="shMail"></a>
-    <button id="shCopy"></button>
-    <button class="x" id="shClose"></button>
-  </div>
-</div>
+<!-- Onglet 2 : présentation web détaillée (son propre bouton Partager est dans la présentation) -->
+<main class="panel" id="pWeb" hidden></main>
 
-<script src="agence.js?v=7"></script>
+<div class="sheet" id="sheet" hidden><div>
+  <a id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+  <a id="shMail"></a>
+  <button id="shCopy"></button>
+  <button class="x" id="shClose"></button>
+</div></div>
+
+<script src="agence.js?v=8"></script>
 <script>
 "use strict";
 const $ = s => document.querySelector(s);
-const AG = Object.assign({ site: '', email: '', adresse: '', film: 'video/mccann-conakry-film-2026.mp4', detail: '' }, window.AGENCE);
-const abs = u => u ? new URL(u, location.href).href : '';
-const DETAIL = abs(AG.detail);
-let lang = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
-const T = {
-  fr: { title: ['Présentation', 'agence'], kicker: 'McCANN Conakry · 2026', intro: 'Deux façons de découvrir l’agence : le film, ou la présentation complète.',
-    vName: 'Présentation vidéo', vSub: 'Le film de l’agence · 0:50', vGo: 'Regarder', vNote: 'Son conseillé · tournez le téléphone pour le plein écran.',
-    pName: 'Présentation détaillée', pSub: 'Nos travaux, nos expertises · 35 écrans', pGo: 'Voir la présentation', tag: 'Interactive', soon: 'Bientôt disponible', words: ['Nos', 'travaux'],
-    share: 'Partager', play: 'Lancer le film',
-    vShare: 'Découvrez McCANN Conakry en vidéo :', pShare: 'La présentation détaillée de McCANN Conakry :',
-    shVideo: 'Partager la présentation vidéo', shPdf: 'Partager la présentation détaillée', mail: 'E-mail', copy: 'Copier le lien', copied: 'Lien copié ✓', close: 'Fermer',
-    web: 'Site web', adr: 'Adresse', mailLbl: 'E-mail contact' },
-  en: { title: ['Agency', 'presentation'], kicker: 'McCANN Conakry · 2026', intro: 'Two ways to discover the agency: the film, or the full presentation.',
-    vName: 'Video presentation', vSub: 'The agency film · 0:50', vGo: 'Watch', vNote: 'Sound on · turn your phone for full screen.',
-    pName: 'Detailed presentation', pSub: 'Our work, our expertise · 35 screens', pGo: 'See the presentation', tag: 'Interactive', soon: 'Coming soon', words: ['Our', 'work'],
-    share: 'Share', play: 'Play the film',
-    vShare: 'Discover McCANN Conakry on video:', pShare: 'The McCANN Conakry detailed presentation:',
-    shVideo: 'Share the video presentation', shPdf: 'Share the detailed presentation', mail: 'Email', copy: 'Copy link', copied: 'Link copied ✓', close: 'Close',
-    web: 'Website', adr: 'Address', mailLbl: 'Contact email' }
-};
-const t = () => T[lang];
+const AG = Object.assign({ film: 'video/mccann-conakry-film-2026.mp4', detail: 'presentation-detaillee/' }, window.AGENCE);
+const fr = (navigator.language || 'fr').toLowerCase().startsWith('fr');
+const T = fr
+  ? { video: 'Vidéo', web: 'Présentation web', sound: 'Activer le son', share: 'Partager', mail: 'E-mail', copy: 'Copier le lien', copied: 'Lien copié ✓', close: 'Fermer',
+      text: 'Découvrez McCANN Conakry en vidéo', title: 'McCANN Conakry · Présentation vidéo' }
+  : { video: 'Video', web: 'Web presentation', sound: 'Turn sound on', share: 'Share', mail: 'Email', copy: 'Copy link', copied: 'Link copied ✓', close: 'Close',
+      text: 'Discover McCANN Conakry on video', title: 'McCANN Conakry · Video presentation' };
+document.documentElement.lang = fr ? 'fr' : 'en';
+$('#lVideo').textContent = T.video; $('#lWeb').textContent = T.web; $('#lSound').textContent = T.sound;
+document.querySelectorAll('.sl').forEach(e => { e.textContent = T.share; });
 
-/* Titre ajusté à la largeur (même règle que le nom sur la carte) */
-const meas = document.createElement('canvas').getContext('2d');
-function fit(lines, width, max) {
-  let s = max;
-  for (; s > 24; s -= 2) { meas.font = `${s}px "McCANN Headline"`; if (lines.every(l => meas.measureText(l).width <= width)) break; }
-  return s;
-}
-function render() {
-  document.documentElement.lang = lang;
-  $('#langBtn').textContent = lang === 'fr' ? 'EN' : 'FR';
-  const lines = t().title.map(s => s.toUpperCase()), h = $('#title');
-  h.querySelectorAll('i').forEach((i, k) => { i.textContent = lines[k]; });
-  h.style.fontSize = fit(lines, h.clientWidth, Math.min(62, h.clientWidth * .17, innerHeight * .075)) + 'px';
-  ['kicker', 'intro', 'vName', 'vSub', 'vNote', 'pName', 'pSub'].forEach(k => { $('#' + k).textContent = t()[k]; });
-  $('#vGoLbl').textContent = t().vGo;
-  $('#cover').setAttribute('aria-label', t().play);
-  document.querySelectorAll('.share .sl').forEach(e => { e.textContent = t().share; });
-  $('#docWords').innerHTML = t().words.join('<br>'); $('#docTag').textContent = t().tag;
-  // Présentation pas encore en ligne : l'option reste visible, marquée « Bientôt disponible »
-  $('#pGoLbl').textContent = DETAIL ? t().pGo : t().soon;
-  $('#pGo').classList.toggle('off', !DETAIL); $('#pGo').classList.toggle('cta', !!DETAIL);
-  $('#docThumb').classList.toggle('soon', !DETAIL); $('#pShare').hidden = !DETAIL;
-  if (DETAIL) { $('#pGo').href = DETAIL; $('#docThumb').href = DETAIL; } else { $('#pGo').removeAttribute('href'); $('#docThumb').removeAttribute('href'); }
-  // Pied de page
-  const web = AG.site;
-  $('#web').hidden = !web;
-  if (web) { $('#web').href = /^https?:\/\//i.test(web) ? web : 'https://' + web; $('#webLbl').textContent = t().web; $('#webTxt').textContent = web.replace(/^https?:\/\//i, '').replace(/\/$/, ''); }
-  const adr = AG.adresse;
-  $('#adrRow').hidden = !adr;
-  $('#adrRow').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(adr);
-  $('#adrLbl').textContent = t().adr; $('#adr').textContent = adr;
-  $('#mailRow').hidden = !AG.email;
-  if (AG.email) { $('#mailRow').href = 'mailto:' + AG.email; $('#mailLbl').textContent = t().mailLbl; $('#agMail').textContent = AG.email; }
-  document.title = `${t().title.join(' ')} · McCANN Conakry`;
-}
-
-/* ---------- Film : un toucher sur « Regarder » (ou l'image) le lance directement, son compris ---------- */
+/* ---------- Vidéo : lecture immédiate ----------
+   Toucher l'onglet = lecture avec le son. À l'arrivée sur la page, le navigateur n'autorise que la lecture
+   sans le son : la vidéo démarre quand même, avec un bouton « Activer le son ». */
 const film = $('#film');
 film.src = AG.film;
-function start() {
-  $('#cover').hidden = true; film.controls = true;
-  $('#optVideo').classList.add('playing');
-  film.play().catch(() => { });
-  $('#optVideo .frame').scrollIntoView({ behavior: 'smooth', block: 'center' });
+function playVideo(withSound) {
+  film.muted = !withSound;
+  film.play().then(() => { $('#sound').hidden = !film.muted; })
+    .catch(() => { if (withSound) return playVideo(false); $('#sound').hidden = false; });
 }
-$('#cover').addEventListener('click', start);
-$('#vGo').addEventListener('click', () => { if (film.paused) start(); else film.pause(); });
-film.addEventListener('play', () => { $('#vGoLbl').textContent = 'Pause'; });
-film.addEventListener('pause', () => { $('#vGoLbl').textContent = t().vGo; });
-film.addEventListener('ended', () => {
-  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { }
-  film.controls = false; film.currentTime = 0; $('#cover').hidden = false; $('#optVideo').classList.remove('playing');
-});
-// Téléphone tourné pendant la lecture : plein écran
-function onTurn() {
-  if (film.paused || !matchMedia('(orientation: landscape)').matches) return;
-  try { if (film.requestFullscreen) film.requestFullscreen().catch(() => { }); else if (film.webkitEnterFullscreen) film.webkitEnterFullscreen(); } catch (e) { }
-}
-if (screen.orientation) screen.orientation.addEventListener('change', onTurn); else addEventListener('orientationchange', onTurn);
+$('#sound').addEventListener('click', () => { film.muted = false; film.play().catch(() => { }); $('#sound').hidden = true; });
+film.addEventListener('volumechange', () => { if (!film.muted) $('#sound').hidden = true; });
 
-/* ---------- Partager : menu de partage du téléphone (WhatsApp, Mail, Messages, Telegram…) ---------- */
-const pageURL = () => location.href.split('#')[0];
-async function share(kind) {
-  const url = kind === 'pdf' ? DETAIL : pageURL() + '#video';
-  const text = kind === 'pdf' ? t().pShare : t().vShare;
-  const title = kind === 'pdf' ? t().pName + ' · McCANN Conakry' : t().vName + ' · McCANN Conakry';
-  if (navigator.share) {
-    try { await navigator.share({ title, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+/* ---------- Onglets ---------- */
+function show(tab, gesture) {
+  const v = tab === 'video';
+  $('#tVideo').classList.toggle('on', v); $('#tWeb').classList.toggle('on', !v);
+  $('#tVideo').setAttribute('aria-selected', v); $('#tWeb').setAttribute('aria-selected', !v);
+  $('#pVideo').hidden = !v; $('#pWeb').hidden = v; document.body.classList.toggle('web', !v);
+  history.replaceState(null, '', v ? '#video' : '#web');
+  if (v) { playVideo(gesture); return; }
+  film.pause();
+  // La présentation web n'est chargée qu'à la première ouverture de l'onglet
+  if (!$('#pWeb iframe')) {
+    const f = document.createElement('iframe');
+    f.src = AG.detail; f.title = T.web; f.allow = 'autoplay; fullscreen; web-share';
+    $('#pWeb').appendChild(f);
   }
-  // Sans menu natif (ordinateur) : WhatsApp, e-mail ou copier le lien
-  $('#shTitle').textContent = kind === 'pdf' ? t().shPdf : t().shVideo;
-  $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
-  $('#shMail').textContent = t().mail;
-  $('#shMail').href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text + '\n' + url);
-  $('#shCopy').textContent = t().copy; $('#shCopy').dataset.url = url;
-  $('#shClose').textContent = t().close;
+}
+$('#tVideo').addEventListener('click', () => show('video', true));
+$('#tWeb').addEventListener('click', () => show('web', true));
+
+/* ---------- Partager : menu du téléphone (WhatsApp, Mail, Messages…) ---------- */
+async function share() {
+  const url = location.href.split('#')[0] + '#video';
+  if (navigator.share) {
+    try { await navigator.share({ title: T.title, text: T.text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent(T.text + ' : ' + url);
+  $('#shMail').textContent = T.mail; $('#shMail').href = 'mailto:?subject=' + encodeURIComponent(T.title) + '&body=' + encodeURIComponent(T.text + '\n' + url);
+  $('#shCopy').textContent = T.copy; $('#shCopy').dataset.url = url; $('#shClose').textContent = T.close;
   $('#sheet').hidden = false;
 }
-$('#vShare').addEventListener('click', () => share('video'));
-$('#pShare').addEventListener('click', () => share('pdf'));
+$('#sVideo').addEventListener('click', share);
 $('#shCopy').addEventListener('click', async e => {
   const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(b.dataset.url); } catch (err) { prompt('', b.dataset.url); return; }
-  b.textContent = t().copied; setTimeout(() => { $('#sheet').hidden = true; }, 900);
+  try { await navigator.clipboard.writeText(b.dataset.url); b.textContent = T.copied; setTimeout(() => { $('#sheet').hidden = true; }, 900); } catch (err) { prompt('', b.dataset.url); }
 });
 $('#shClose').addEventListener('click', () => { $('#sheet').hidden = true; });
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') $('#sheet').hidden = true; });
 
-/* Lien partagé (…#video ou #pdf) : on amène directement sur le bon format */
-function focusHash() {
-  const el = location.hash === '#video' ? $('#optVideo') : location.hash === '#pdf' ? $('#optPdf') : null;
-  if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-}
-
-$('#langBtn').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; render(); });
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-addEventListener('hashchange', focusHash);
-(async () => {
-  try { await Promise.all([document.fonts.load('40px "McCANN Headline"'), document.fonts.load('700 15px Inter')]); } catch (e) { }
-  render();
-  const b = document.body; b.classList.remove('play'); void b.offsetWidth;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) b.classList.add('play');
-  setTimeout(() => b.classList.remove('play'), 2400);
-  setTimeout(focusHash, 900);
-})();
+// Lien partagé : #web (ou l'ancien #pdf) ouvre directement la présentation web
+show(/^#(web|pdf)$/.test(location.hash) ? 'web' : 'video', false);
 </script>
 </body>
 </html>
