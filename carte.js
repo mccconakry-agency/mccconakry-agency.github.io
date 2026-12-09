@@ -20,20 +20,20 @@ function decode(hash) {
   return d.prenom || d.nom ? d : null;
 }
 const D = decode(location.hash);
-const AG = Object.assign({ site: '', presentation: '' }, window.AGENCE);
+const AG = Object.assign({ site: '', email: '', presentation: '' }, window.AGENCE);
 const agencySite = () => AG.site || (D && D.site) || '';
 
 /* ---------- Langue : celle du téléphone qui scanne ---------- */
 let lang = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
 const T = {
   fr: { save: 'Enregistrer le contact', saved: 'Contact prêt ✓', call: 'Appeler', mail: 'Email', wa: 'WhatsApp', pf: 'Portfolio',
-    about: 'En bref', met: 'Rencontré(e) le', at: '·', hint: 'Rien n\u2019est stocké sur ce site : la fiche va directement dans votre téléphone.',
+    about: 'Bio', met: 'Rencontré(e) le', at: '·', hint: 'Rien n\u2019est stocké sur ce site : la fiche va directement dans votre téléphone.',
     waText: (p, l) => `Bonjour ${p}, ravi(e) de notre rencontre${l ? ' (' + l + ')' : ''} ! Voici mon numéro.`,
-    deck: 'Voir la présentation agence', web: 'Site web' },
+    deck: 'Voir la présentation agence', web: 'Site web', adr: 'Adresse', mailLbl: 'E-mail contact' },
   en: { save: 'Save contact', saved: 'Contact ready ✓', call: 'Call', mail: 'Email', wa: 'WhatsApp', pf: 'Portfolio',
-    about: 'In short', met: 'Met on', at: '·', hint: 'Nothing is stored on this site: the card goes straight to your phone.',
+    about: 'Bio', met: 'Met on', at: '·', hint: 'Nothing is stored on this site: the card goes straight to your phone.',
     waText: (p, l) => `Hi ${p}, great to meet you${l ? ' (' + l + ')' : ''}! Here is my number.`,
-    deck: 'See the agency presentation', web: 'Website' }
+    deck: 'See the agency presentation', web: 'Website', adr: 'Address', mailLbl: 'Contact email' }
 };
 const t = () => T[lang];
 
@@ -112,7 +112,7 @@ function render() {
   const lines = [D.prenom, D.nom].filter(Boolean).map(s => s.toUpperCase()), nm = $('#name');
   nm.querySelectorAll('span').forEach((s, k) => { s.style.display = lines[k] ? '' : 'none'; s.firstChild.textContent = lines[k] || ''; });
   // Nom limité par la largeur ET la hauteur de l'écran (petits téléphones)
-  nm.style.fontSize = fitLines(lines, nm.clientWidth, Math.min(96, nm.clientWidth * .28, innerHeight * .11)) + 'px';
+  nm.style.fontSize = fitLines(lines, nm.clientWidth, Math.min(76, nm.clientWidth * .22, innerHeight * .085)) + 'px';
   $('#ph').textContent = ((D.prenom || '')[0] || '') + ((D.nom || '')[0] || '');
   const md = metDate(lang);
   $('#met').innerHTML = D.lieu ? `${t().met} ${md ? '<b>' + md + '</b> ' : ''}${t().at} <b>${escHtml(D.lieu)}</b>` : '';
@@ -128,11 +128,17 @@ function render() {
   const bio2 = lang === 'en' ? (D.bioEN ? D.bioFR : '') : (D.bioFR ? D.bioEN : '');
   $('#aboutTitle').textContent = t().about; $('#aboutTitle').hidden = !bio;
   $('#bio').textContent = bio || ''; $('#bio2').textContent = bio2 && bio2 !== bio ? bio2 : '';
-  $('#org').textContent = D.org;
-  $('#adr').textContent = [D.rue, D.ville, D.pays].filter(Boolean).join(', ');
+  // Pied de page : site, adresse, e-mail de contact de l'agence
   const web = agencySite();
   $('#web').hidden = !web;
-  if (web) { $('#web').href = safeUrl(web); $('#webLbl').textContent = t().web; $('#webTxt').textContent = web.replace(/^https?:\/\//i, '').replace(/\/$/, '') + ' ↗'; }
+  if (web) { $('#web').href = safeUrl(web); $('#webLbl').textContent = t().web; $('#webTxt').textContent = web.replace(/^https?:\/\//i, '').replace(/\/$/, ''); }
+  const adr = [D.org, D.rue, D.ville, D.pays].filter(Boolean).join(', ');
+  $('#adrRow').hidden = !adr;
+  $('#adrRow').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(adr);
+  $('#adrLbl').textContent = t().adr; $('#adr').textContent = adr;
+  const mail = AG.email || D.email;
+  $('#mailRow').hidden = !mail;
+  if (mail) { $('#mailRow').href = 'mailto:' + mail; $('#mailLbl').textContent = t().mailLbl; $('#agMail').textContent = mail; }
   // Présentation agence : fichier à la racine du site ou lien complet (agence.js)
   const deck = AG.presentation ? new URL(AG.presentation, location.href).href : '';
   $('#deck').hidden = !deck;

@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McCann Conakry — Présentation agence 2026</title>
+<meta name="description" content="McCann Conakry — Truth Well Told. Présentation agence 2026.">
+<style>
+@font-face{font-family:"McCann Headline";src:url(media/font-01.ttf) format("truetype");font-display:block}
+@font-face{font-family:"Inter";font-weight:400;src:url(../app/fonts/Inter-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Inter";font-weight:700;src:url(../app/fonts/Inter-Bold.ttf) format("truetype");font-display:swap}
+:root{--black:#030303;--white:#fcfcfc;--grey:#9b9b9b;--pad:clamp(20px,4.2vw,64px);--ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--black);color:var(--white)}
+body{font-family:Inter,Arial,Helvetica,sans-serif;font-size:clamp(15px,1.15vw,19px);line-height:1.45;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.h-xl,.h-l,.case__title,.case__subtitle,.cta,.eyebrow,.lines,.steps3,.hero__sub,.hero__locality,.fit text,.stat b,.award b{font-family:"McCann Headline",Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+a{color:inherit}
+/* film grain (mccann.com) */
+#grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:9999;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+/* UI */
+.ui{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);mix-blend-mode:difference;color:#fff;pointer-events:none;opacity:0;transition:opacity .6s}
+body.ready .ui{opacity:1}
+.ui>*{pointer-events:auto}
+.ui__left{display:flex;align-items:center;gap:22px}
+.burger{width:28px;height:18px;position:relative}
+.burger i{position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .3s var(--ease),top .3s var(--ease)}
+.burger i:first-child{top:4px}.burger i:last-child{top:12px}
+body.menu-open .burger i:first-child{top:8px;transform:rotate(45deg)}body.menu-open .burger i:last-child{top:8px;transform:rotate(-45deg)}
+.ui__logo{height:18px;width:auto;color:#fff}
+.ui__count{font-family:"McCann Headline";font-size:18px;letter-spacing:.02em}
+.progress{position:fixed;left:0;bottom:0;height:3px;background:#fff;mix-blend-mode:difference;z-index:50;width:0;transition:width .6s var(--ease)}
+/* menu (mccann.com) */
+#menu{position:fixed;inset:0;z-index:40;background:var(--white);color:var(--black);transform:translateY(-100%);transition:transform .7s var(--ease);padding:90px var(--pad) 40px;overflow:auto}
+body.menu-open #menu{transform:none}
+#menu ol{list-style:none;columns:2;column-gap:var(--pad)}
+#menu li{break-inside:avoid}
+#menu button{font-family:"McCann Headline";text-transform:uppercase;font-size:clamp(28px,4.4vw,64px);line-height:.95;padding:.08em 0;transition:transform .15s var(--ease),opacity .2s;display:block}
+#menu button:hover{transform:translateX(12px)}
+#menu button small{font-family:Inter;font-size:12px;opacity:.5;margin-right:12px;vertical-align:middle;text-transform:none}
+/* deck: full-screen scroll-snap like mccann.com */
+#deck{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{position:relative;min-height:100vh;min-height:100dvh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;align-items:center}
+.slide.light{background:var(--white);color:var(--black)}
+.slide.dark{background:var(--black);color:var(--white)}
+.pad{width:100%;padding:90px var(--pad) 60px}
+.eyebrow{display:block;font-size:clamp(14px,1.25vw,20px);letter-spacing:.06em;opacity:.55;margin-bottom:1.2rem}
+.h-xl{font-size:clamp(44px,6.4vw,112px);line-height:.85;margin-bottom:1.4rem}
+.h-l{font-size:clamp(34px,4.1vw,72px);line-height:.88;margin-bottom:2rem}
+.lead{font-size:clamp(16px,1.35vw,22px);max-width:46ch;opacity:.7}
+/* reveal animations */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease) calc(var(--i)*.045s + .1s)}
+.in .w>span{transform:none}
+.up{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
+.in .up{opacity:1;transform:none}
+.slide-in{opacity:0;transform:translateX(-10%);transition:opacity .5s var(--ease) var(--d,0s),transform .9s cubic-bezier(.19,1,.22,1) var(--d,0s)}
+.in .slide-in{opacity:1;transform:none}
+.fit{display:block;width:100%;height:auto;overflow:visible}
+.fit text{fill:currentColor;font-size:118px}
+.textcard .fit{transform:translateX(100%);transition:transform .9s var(--ease)}
+.textcard .fit+.fit{transition-delay:.15s}
+.textcard.in .fit{transform:none}
+.spin-in{opacity:0;transform:rotate(-120deg) scale(.6);transition:transform 1.4s var(--ease),opacity .6s}
+.in .spin-in{opacity:1;transform:none}
+/* hero = mccann.com intro (held until the file is fully loaded) */
+.hero,.hero *{animation-play-state:paused!important}
+body.go .hero,body.go .hero *{animation-play-state:running!important}
+.hero{background:var(--white);color:var(--black);animation:colour-switch .05s linear 4.1s forwards}
+@keyframes colour-switch{to{background:var(--black);color:var(--white)}}
+.hero__container{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);gap:2vh}
+.hero__brand{width:100%;overflow:hidden}
+.hero__svg{width:100%;height:auto;display:block;overflow:visible;transform-origin:0 0;transform:scale(6);animation:s1 .2s var(--ease-io) .54s forwards,s2 .2s var(--ease-io) .72s forwards,s3 .2s var(--ease-io) .92s forwards,s4 .2s var(--ease-io) 1.14s forwards,s5 .2s var(--ease-io) 1.35s forwards}
+@keyframes s1{from{transform:scale(6)}to{transform:scale(3)}}@keyframes s2{from{transform:scale(3)}to{transform:scale(2)}}@keyframes s3{from{transform:scale(2)}to{transform:scale(1.5)}}@keyframes s4{from{transform:scale(1.5)}to{transform:scale(1.25)}}@keyframes s5{from{transform:scale(1.25)}to{transform:scale(1)}}
+.hero__letter{transform:translateX(100%)}
+.hero__letter:nth-child(1){animation:slin .37s var(--ease) .35s forwards}.hero__letter:nth-child(2){animation:slin .37s var(--ease) .56s forwards}.hero__letter:nth-child(3){animation:slin .37s var(--ease) .76s forwards}.hero__letter:nth-child(4){animation:slin .37s var(--ease) .96s forwards}.hero__letter:nth-child(5){animation:slin .37s var(--ease) 1.15s forwards}.hero__letter:nth-child(6){animation:slin .37s var(--ease) 1.37s forwards}
+@keyframes slin{to{transform:none}}
+.hero__locality{font-size:clamp(2rem,6vw,7rem);line-height:.9;opacity:0;animation:appear .01s linear 2.33s forwards;text-align:right}
+.hero__sub{display:flex;gap:.25em;font-size:clamp(2.4rem,8vw,9rem);line-height:.85}
+.hero__sw{opacity:0;display:flex;animation:subin .1s cubic-bezier(.19,1,.22,1) forwards,appear .05s linear forwards}
+.hero__sw[data-i="0"]{animation-delay:2.92s}.hero__sw[data-i="1"]{animation-delay:3.51s}.hero__sw[data-i="2"]{animation-delay:4.1s}
+.hero__sub sup{font-size:.3em;line-height:1}
+@keyframes subin{from{transform:translateX(-10%)}to{transform:none}}
+@keyframes appear{to{opacity:1}}
+.hero__meta{display:flex;justify-content:space-between;font-family:"McCann Headline";text-transform:uppercase;font-size:clamp(14px,1.3vw,20px);letter-spacing:.06em;opacity:0;animation:appear .6s linear 4.6s forwards}
+.hero__hint{opacity:.55;animation:bob 1.6s ease-in-out 5s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+/* split layouts */
+.split{display:grid;grid-template-columns:45% 1fr}
+.split .half--right{order:2}
+.light.split{grid-template-columns:1fr 38%}
+.half{position:relative;height:100%;overflow:hidden}
+.half img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.6s var(--ease)}
+.in .half img{transform:scale(1)}
+.half-content{padding:90px var(--pad) 60px;align-self:center}
+.lines{list-style:none;font-size:clamp(28px,3vw,52px);line-height:1}
+.lines li{margin-top:.25em}
+.invert{display:inline-block}
+.lines .invert,.steps3 .invert span{background:var(--white);color:var(--black)}
+.lines .invert{padding:.08em .15em .02em}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw 3vw}
+.stat b{display:block;font-size:clamp(56px,6.4vw,112px);line-height:.85}
+.stat span{display:block;opacity:.6;font-size:.9em;max-width:24ch;margin-top:.4em}
+/* values */
+.values{display:flex;flex-direction:column;gap:1vh;max-width:62%}
+.value{display:grid;grid-template-columns:4rem 1fr;align-items:end;column-gap:1.5rem;border-top:1px solid rgba(255,255,255,.2);padding-top:1.4vh}
+.value__n{font-family:"McCann Headline";font-size:22px;opacity:.5;padding-bottom:1.2em}
+.value h3{font-size:clamp(56px,9vw,150px);line-height:.82}
+.value p{grid-column:2;opacity:.6;max-width:50ch;margin-top:.4em}
+.corner-photo{position:absolute;right:var(--pad);top:50%;width:28vw;height:70vh;transform:translateY(-50%);overflow:hidden}
+.corner-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter 1s,transform 1.6s var(--ease);transform:scale(1.15)}
+.in .corner-photo img{transform:none}
+.corner-photo:hover img{filter:none}
+/* text cards */
+.textcard{display:flex;align-items:center}
+.card{width:100%;padding:90px var(--pad) 60px;overflow:hidden}
+.card--center{text-align:center}.card--center .lead{margin:1rem auto 0}
+.card .lead{margin-top:2rem}
+.end-logo{display:inline-flex;flex-direction:column;align-items:flex-end;margin-top:6vh;gap:.4em}
+.end-logo svg{height:clamp(28px,3.4vw,56px);width:auto}
+.end-logo span{font-family:"McCann Headline";text-transform:uppercase;font-size:clamp(16px,1.6vw,26px);opacity:.6}
+/* truth well told */
+.twt{display:grid;grid-template-columns:40% 1fr;gap:5vw;align-items:center;width:100%;padding:90px var(--pad) 60px}
+.twt__seal{filter:invert(1);width:100%;max-width:560px}
+.steps3{list-style:none;font-size:clamp(26px,2.9vw,50px);line-height:1;margin-top:2.5rem}
+.steps3 li{display:flex;align-items:center;gap:.6em;margin-bottom:.5em}
+.steps3 li>span{flex:0 0 1.5em;height:1.5em;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:.6em}
+.steps3 li.invert{color:var(--white)}
+/* approach */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin-top:6vh;counter-reset:s}
+.process__step{border-top:2px solid var(--black);padding-top:1.4rem;position:relative}
+.process__step::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--black)}
+.process__n{font-family:"McCann Headline";opacity:.4;font-size:20px}
+.process__step h3{font-size:clamp(30px,3vw,52px);line-height:.9;margin:.3em 0 .4em}
+.process__step p{opacity:.7}
+/* 3C */
+.threec{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.venn{position:relative;width:min(30vw,48vh);aspect-ratio:1;margin-top:3vh}
+.venn span{position:absolute;width:62%;aspect-ratio:1;border:2px solid var(--white);border-radius:50%;display:flex;justify-content:center;padding-top:22%;font-family:"McCann Headline";text-transform:uppercase;font-size:clamp(16px,1.6vw,26px);mix-blend-mode:difference;background:rgba(255,255,255,.05);animation:float 6s ease-in-out infinite}
+.venn .c1{left:19%;top:0}.venn .c2{left:0;top:36%;padding-top:42%;padding-right:22%;animation-delay:-2s}.venn .c3{right:0;top:36%;padding-top:42%;padding-left:22%;animation-delay:-4s}
+.venn b{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-family:"McCann Headline";text-transform:uppercase;font-weight:400;background:var(--white);color:var(--black);padding:.15em .35em .05em;font-size:clamp(14px,1.3vw,20px)}
+@keyframes float{50%{transform:translate(0,-8px)}}
+.threec__list>div{border-top:1px solid rgba(255,255,255,.25);padding:2.2vh 0}
+.threec__list h3{font-size:clamp(36px,4vw,72px);line-height:.9}
+.threec__list p{opacity:.65;max-width:48ch;margin-top:.4em}
+/* expertises */
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(3,3,3,.15);border:1px solid rgba(3,3,3,.15);margin-top:4vh}
+.tile{background:var(--white);padding:2.2vw 1.6vw;min-height:24vh;display:flex;flex-direction:column;transition:background .25s,color .25s}
+.tile span{font-family:"McCann Headline";opacity:.4}
+.tile h3{font-size:clamp(24px,2.2vw,40px);line-height:.9;margin-top:auto}
+.tile p{font-size:.85em;opacity:.65;margin-top:.5em}
+.tile:hover{background:var(--black);color:var(--white)}
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:0 4vw}
+.why__item{border-top:1px solid rgba(255,255,255,.25);padding:3.2vh 0}
+.why__item span{font-family:"McCann Headline";opacity:.45}
+.why__item h3{font-size:clamp(36px,4.2vw,76px);line-height:.88;margin:.2em 0 .3em}
+.why__item p{opacity:.65;max-width:44ch}
+/* logos */
+.logos{background:#fff;padding:3vw;display:flex;justify-content:center;border-radius:4px}
+.logos img{max-height:52vh;width:auto}
+/* cases = mccann.com video-slide */
+.case{background:var(--black);color:var(--white);align-items:stretch}
+.case__bg,.film__bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(40px) brightness(.55) saturate(1.2);transform:scale(1.25)}
+.film__bg{filter:none;transform:scale(1);transition:transform 1s cubic-bezier(.455,.03,.515,.955) .45s}
+.film__bg video,.film__bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case__overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),linear-gradient(171deg,rgba(0,0,0,0) 45%,rgba(26,22,22,.75) 85%),radial-gradient(circle,rgba(0,0,0,0),rgba(0,0,0,.33) 84%,rgba(0,0,0,.38))}
+.case__stage{position:absolute;right:var(--pad);top:80px;width:60vw;height:50vh;display:flex;align-items:center;justify-content:flex-end}
+.case__visual{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateX(12%) scale(.96);opacity:0;transition:transform 1.2s var(--ease) .1s,opacity .8s .1s}
+.case.in .case__visual{transform:none;opacity:1}
+:root{--pgap:1vw}
+.case__row,.dlg__row{display:flex;align-items:flex-start;gap:var(--pgap);margin-left:auto}
+.dlg__row{margin:0 auto}
+.piece{display:block;width:100%;height:auto;min-width:0;object-fit:contain;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.piece--grid{box-shadow:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.case__row .piece{opacity:0;transform:translateX(40%);transition:transform 1.1s var(--ease) calc(.1s + var(--k) * .12s),opacity .7s calc(.1s + var(--k) * .12s)}
+.case.in .case__row .piece{opacity:1;transform:none}
+.case__videos{display:flex;gap:1.5vw;width:100%}
+.case__videos video{width:50%;aspect-ratio:16/9;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.case__text{position:relative;z-index:2;align-self:flex-end;display:flex;flex-direction:column;align-items:flex-start;padding:0 var(--pad) calc(5vh + env(safe-area-inset-bottom));color:var(--white);width:100%}
+.case__title{font-size:clamp(18px,2.2vw,40px);line-height:.9;opacity:.85}
+.case__subtitle{font-size:clamp(56px,13vh,170px);line-height:.8;max-width:13ch;margin-top:.15em;transform:translateX(100%);transition:transform .9s var(--ease) .15s}
+.case.in .case__subtitle{transform:none}
+.cta{margin-top:2.2vh;font-size:clamp(16px,1.4vw,22px);letter-spacing:.04em;border:2px solid currentColor;padding:.55em 1em .45em;transition:transform 50ms cubic-bezier(.2,0,.2,1),background .2s,color .2s;display:inline-block;text-decoration:none}
+.case__text:hover .cta,.cta:hover{transform:scale(1.1)}
+.case__text:active .cta,.cta:active{transform:scale(.7)}
+.film.active .film__bg{transform:scale(1.1);transition:transform .59s cubic-bezier(.55,.085,.68,.94) .03s}
+.cta--line{margin-top:4vh}
+/* awards */
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:6vh}
+.award{border-top:2px solid var(--black);padding-top:1.2rem}
+.award b{font-size:clamp(48px,5.4vw,96px);line-height:.85;display:block}
+.award span{opacity:.5;font-size:.9em}
+.award h3{font-size:clamp(24px,2.2vw,38px);margin-top:1.2rem;line-height:.9}
+.award p{opacity:.65}
+/* next steps */
+.next{list-style:none;margin:3vh 0 0;max-width:640px}
+.next li{display:grid;grid-template-columns:3.2rem 1fr;border-top:1px solid rgba(3,3,3,.2);padding:1.6vh 0}
+.next span{font-family:"McCann Headline";opacity:.4;font-size:22px}
+.next h3{font-size:clamp(24px,2.2vw,40px);line-height:.9}
+.next p{opacity:.65}
+/* dialog = mccann.com details-dialog */
+#dlg{position:fixed;inset:0;z-index:60;background:var(--black);color:var(--white);overflow:auto;padding:90px var(--pad) 60px;opacity:0;pointer-events:none;transition:opacity .45s}
+#dlg.open{opacity:1;pointer-events:auto}
+#dlg .dlg__close{position:fixed;top:18px;right:var(--pad);font-family:"McCann Headline";text-transform:uppercase;font-size:20px;border:2px solid currentColor;padding:.35em .8em .25em;z-index:2;background:var(--black)}
+.dlg__head h2{font-size:clamp(20px,2.4vw,40px);opacity:.7}
+.dlg__head h3{font-size:clamp(48px,9vw,150px);line-height:.82}
+.dlg__straplines{display:flex;gap:4vw;margin:5vh 0}
+.dlg__straplines>div{width:50%}
+.dlg__straplines h4{font-size:clamp(18px,1.6vw,24px);opacity:.5;margin-bottom:.6rem}
+.dlg__straplines p{font-family:"McCann Headline";text-transform:uppercase;font-size:clamp(26px,2.6vw,44px);line-height:.92}
+.dlg__media{display:flex;gap:1.5vw}
+.dlg__media img{max-height:70vh;width:auto;max-width:100%;margin:0 auto}
+.dlg__media video{width:50%;aspect-ratio:16/9;background:#000}
+.dlg__media--one video{width:100%;max-height:78vh}
+.dlg__yt{position:relative;display:block;width:100%}
+.dlg__yt img{width:100%;max-height:78vh;object-fit:cover}
+.dlg__yt span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"McCann Headline";text-transform:uppercase;font-size:clamp(24px,3vw,48px);background:var(--white);color:var(--black);padding:.3em .6em .2em}
+.dlg__award{font-family:"McCann Headline";text-transform:uppercase;font-size:22px;opacity:.6;margin-top:3vh}
+/* responsive */
+@media (max-width:860px){
+  body{overflow:auto}
+  .split,.light.split,.twt,.threec,.why{display:flex;flex-direction:column}
+  .slide{height:auto;min-height:100dvh;flex-direction:column;align-items:stretch}
+  .half{height:42vh;flex:0 0 auto}
+  .light.split .half--right{order:-1}
+  .corner-photo{display:none}.values{max-width:100%}
+  .process,.grid8,.awards{grid-template-columns:1fr 1fr}
+  .stats{gap:6vw}
+  .case__stage{position:relative;right:auto;top:auto;width:100%;height:auto;padding:90px var(--pad) 0}
+  .case__text{padding-top:4vh}
+  .dlg__straplines{flex-direction:column}.dlg__straplines>div{width:100%}
+  .dlg__media{flex-direction:column}.dlg__media video{width:100%}
+  #menu ol{columns:1}
+  #deck{scroll-snap-type:y proximity}
+  .slide{scroll-snap-stop:normal}
+  .case__subtitle{font-size:9vw}
+  .hero__container{min-height:100dvh}
+  .hero__locality{text-align:left}
+  .lines{font-size:8vw}
+  .venn{width:70vw}
+  .film .case__text{margin-top:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  #grain{display:none}
+}
+</style>
+</head>
+<body>
+<div id="grain" aria-hidden="true"></div>
+<header class="ui">
+  <div class="ui__left">
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    <button id="home" aria-label="Retour au début"><svg class="ui__logo" viewBox="0 0 1825 437" aria-label="McCann" role="img"><path d="M0 4.28125H158.317L197.443 223.105L237.777 4.28125H393.639V432.164H281.786L283.623 181.551L231.057 432.164H160.154L107.588 181.551L109.425 432.164H0V4.28125Z" fill="currentColor"/><path d="M545.237 436.441C460.881 436.441 404.652 380.816 404.652 283.02C404.652 185.224 461.498 130.203 547.691 130.203C564.807 130.203 584.363 133.865 594.758 140.598V242.673C584.363 231.057 573.364 224.941 556.249 224.941C528.738 224.941 507.961 246.952 507.961 284.845C507.961 322.737 528.738 345.365 556.249 345.365C572.747 345.365 583.76 340.469 594.758 330.087V426.059C580.701 433.396 563.586 436.455 545.25 436.455L545.237 436.441Z" fill="currentColor"/><path d="M787.906 436.44C679.098 436.44 607.578 357.584 607.578 218.22C607.578 78.8565 680.332 0 790.964 0C816.02 0 839.869 4.89584 858.808 14.6741V138.76C844.134 123.482 828.24 113.704 802.567 113.704C759.778 113.704 729.21 150.993 729.21 219.454C729.21 287.915 759.778 325.204 804.391 325.204C828.226 325.204 845.341 317.264 858.795 303.193V421.78C839.238 432.779 814.169 436.454 787.893 436.454L787.906 436.44Z" fill="currentColor"/><path d="M868.602 432.164L952.958 4.28125H1109.44L1194.41 432.164H1073.99L1064.81 371.04H989.629L979.851 432.164H868.602ZM1051.37 283.626L1027.54 127.147L1003.08 283.626H1051.37Z" fill="currentColor"/><path d="M1204.18 4.28125H1329.49L1399.17 220.047L1394.89 4.28125H1504.92V432.164H1382.67L1309.93 205.386L1313.6 432.164H1204.18V4.28125Z" fill="currentColor"/><path d="M1523.27 4.28125H1648.58L1718.26 220.047L1713.98 4.28125H1824.01V432.164H1701.76L1629.02 205.386L1632.69 432.164H1523.27V4.28125Z" fill="currentColor"/></svg></button>
+  </div>
+  <span class="ui__count" id="count">01 / 35</span>
+</header>
+<nav id="menu" aria-label="Sommaire"><ol><li><button data-go="0"><small>01</small>Intro</button></li><li><button data-go="1"><small>02</small>Conviction</button></li><li><button data-go="2"><small>03</small>En bref</button></li><li><button data-go="3"><small>04</small>Mission</button></li><li><button data-go="4"><small>05</small>Valeurs</button></li><li><button data-go="5"><small>06</small>01 — Notre philosophie</button></li><li><button data-go="6"><small>07</small>Truth Well Told</button></li><li><button data-go="7"><small>08</small>La vérité en action</button></li><li><button data-go="8"><small>09</small>Les 3 C</button></li><li><button data-go="9"><small>10</small>Expertises</button></li><li><button data-go="10"><small>11</small>Pourquoi nous</button></li><li><button data-go="11"><small>12</small>02 — Nos références</button></li><li><button data-go="12"><small>13</small>Clients</button></li><li><button data-go="13"><small>14</small>Les cas clients</button></li><li><button data-go="29"><small>30</small>03 — Nos distinctions</button></li><li><button data-go="30"><small>31</small>Les films primés</button></li><li><button data-go="33"><small>34</small>Et maintenant ?</button></li><li><button data-go="34"><small>35</small>Merci</button></li></ol></nav>
+<main id="deck">
+<section class="slide hero" id="intro" data-index="0" aria-label="Intro">
+    <div class="hero__container">
+      <div class="hero__brand"><svg class="hero__svg" viewBox="0 0 1825 437" aria-hidden="true"><path class="hero__letter" d="M0 4.28125H158.317L197.443 223.105L237.777 4.28125H393.639V432.164H281.786L283.623 181.551L231.057 432.164H160.154L107.588 181.551L109.425 432.164H0V4.28125Z" fill="currentColor"/><path class="hero__letter" d="M545.237 436.441C460.881 436.441 404.652 380.816 404.652 283.02C404.652 185.224 461.498 130.203 547.691 130.203C564.807 130.203 584.363 133.865 594.758 140.598V242.673C584.363 231.057 573.364 224.941 556.249 224.941C528.738 224.941 507.961 246.952 507.961 284.845C507.961 322.737 528.738 345.365 556.249 345.365C572.747 345.365 583.76 340.469 594.758 330.087V426.059C580.701 433.396 563.586 436.455 545.25 436.455L545.237 436.441Z" fill="currentColor"/><path class="hero__letter" d="M787.906 436.44C679.098 436.44 607.578 357.584 607.578 218.22C607.578 78.8565 680.332 0 790.964 0C816.02 0 839.869 4.89584 858.808 14.6741V138.76C844.134 123.482 828.24 113.704 802.567 113.704C759.778 113.704 729.21 150.993 729.21 219.454C729.21 287.915 759.778 325.204 804.391 325.204C828.226 325.204 845.341 317.264 858.795 303.193V421.78C839.238 432.779 814.169 436.454 787.893 436.454L787.906 436.44Z" fill="currentColor"/><path class="hero__letter" d="M868.602 432.164L952.958 4.28125H1109.44L1194.41 432.164H1073.99L1064.81 371.04H989.629L979.851 432.164H868.602ZM1051.37 283.626L1027.54 127.147L1003.08 283.626H1051.37Z" fill="currentColor"/><path class="hero__letter" d="M1204.18 4.28125H1329.49L1399.17 220.047L1394.89 4.28125H1504.92V432.164H1382.67L1309.93 205.386L1313.6 432.164H1204.18V4.28125Z" fill="currentColor"/><path class="hero__letter" d="M1523.27 4.28125H1648.58L1718.26 220.047L1713.98 4.28125H1824.01V432.164H1701.76L1629.02 205.386L1632.69 432.164H1523.27V4.28125Z" fill="currentColor"/></svg></div>
+      <p class="hero__locality">Conakry</p>
+      <h2 class="hero__sub"><span class="hero__sw" data-i="0">Truth</span><span class="hero__sw" data-i="1">Well</span><span class="hero__sw" data-i="2">Told<sup>TM</sup></span></h2>
+      <p class="hero__meta"><span>Présentation agence 2026</span><span class="hero__hint">Défiler ou → pour commencer</span></p>
+    </div></section>
+<section class="slide dark split" id="conviction" data-index="1" aria-label="Conviction">
+    <figure class="half half--left"><img loading="lazy" decoding="async" src="media/img-01.jpg" alt=""></figure>
+    <div class="half-content">
+      <p class="eyebrow">Notre conviction</p>
+      <h2 class="h-xl reveal-words"><span class="w" style="--i:0"><span>Pour</span></span> <span class="w" style="--i:1"><span>nous,</span></span> <span class="w" style="--i:2"><span>la</span></span> <span class="w" style="--i:3"><span>créativité</span></span> <span class="w" style="--i:4"><span>n'est</span></span> <span class="w" style="--i:5"><span>pas</span></span> <span class="w" style="--i:6"><span>un</span></span> <span class="w" style="--i:7"><span>simple</span></span> <span class="w" style="--i:8"><span>résultat.</span></span></h2>
+      <ul class="lines">
+        <li class="up" style="--d:.5s">C'est un processus.</li>
+        <li class="up" style="--d:.65s">C'est un mode de vie.</li>
+        <li class="up invert" style="--d:.8s">C'est une réponse à un problème.</li>
+      </ul>
+    </div></section>
+<section class="slide dark split" id="en-bref" data-index="2" aria-label="En bref">
+    <figure class="half half--left"><img loading="lazy" decoding="async" src="media/img-02.jpg" alt=""></figure>
+    <div class="half-content">
+      <p class="eyebrow">McCann Conakry en bref</p>
+      <h2 class="h-l reveal-words"><span class="w" style="--i:0"><span>Depuis</span></span> <span class="w" style="--i:1"><span>2012,</span></span> <span class="w" style="--i:2"><span>nous</span></span> <span class="w" style="--i:3"><span>transformons</span></span> <span class="w" style="--i:4"><span>les</span></span> <span class="w" style="--i:5"><span>habitudes</span></span> <span class="w" style="--i:6"><span>et</span></span> <span class="w" style="--i:7"><span>les</span></span> <span class="w" style="--i:8"><span>perceptions</span></span> <span class="w" style="--i:9"><span>avec</span></span> <span class="w" style="--i:10"><span>les</span></span> <span class="w" style="--i:11"><span>plus</span></span> <span class="w" style="--i:12"><span>grandes</span></span> <span class="w" style="--i:13"><span>marques</span></span> <span class="w" style="--i:14"><span>de</span></span> <span class="w" style="--i:15"><span>Guinée.</span></span></h2>
+      <div class="stats">
+        <div class="stat up" style="--d:.3s"><b data-count="2012" data-plain>2012</b><span>Implantés à Conakry, au cœur du marché guinéen</span></div>
+        <div class="stat up" style="--d:.45s"><b data-count="20" data-suffix="+">20+</b><span>Marques leaders qui nous font confiance</span></div>
+        <div class="stat up" style="--d:.6s"><b data-count="3">3</b><span>Distinctions aux African Cristal Festival</span></div>
+        <div class="stat up" style="--d:.75s"><b data-count="100" data-suffix="+">100+</b><span>Pays couverts par le réseau McCann Worldgroup</span></div>
+      </div>
+    </div></section>
+<section class="slide light split" id="mission" data-index="3" aria-label="Mission">
+    <div class="half-content half-content--left">
+      <p class="eyebrow">Notre mission</p>
+      <h2 class="h-xl reveal-words"><span class="w" style="--i:0"><span>Nous</span></span> <span class="w" style="--i:1"><span>aidons</span></span> <span class="w" style="--i:2"><span>les</span></span> <span class="w" style="--i:3"><span>marques</span></span> <span class="w" style="--i:4"><span>&amp;</span></span> <span class="w" style="--i:5"><span>les</span></span> <span class="w" style="--i:6"><span>organisations</span></span> <span class="w" style="--i:7"><span>à</span></span> <span class="w" style="--i:8"><span>jouer</span></span> <span class="w" style="--i:9"><span>un</span></span> <span class="w" style="--i:10"><span>rôle</span></span> <span class="w" style="--i:11"><span>significatif</span></span> <span class="w" style="--i:12"><span>dans</span></span> <span class="w" style="--i:13"><span>la</span></span> <span class="w" style="--i:14"><span>vie</span></span> <span class="w" style="--i:15"><span>des</span></span> <span class="w" style="--i:16"><span>gens.</span></span></h2>
+      <p class="lead up" style="--d:1s">Pas seulement être vues. Être utiles, aimées et choisies, durablement.</p>
+    </div>
+    <figure class="half half--right"><img loading="lazy" decoding="async" src="media/img-03.jpg" alt=""></figure></section>
+<section class="slide dark" id="valeurs" data-index="4" aria-label="Valeurs">
+    <div class="pad">
+      <p class="eyebrow">Nos valeurs — Nous sommes fiers de notre…</p>
+      <div class="values">
+        <div class="value slide-in" style="--d:0.15s"><span class="value__n">01</span><h3>Courage</h3><p>Oser des idées qui bousculent la catégorie, et défendre ce qui est juste pour la marque.</p></div><div class="value slide-in" style="--d:0.35s"><span class="value__n">02</span><h3>Intégrité</h3><p>Dire la vérité, aux consommateurs comme à nos clients. C'est notre point de départ.</p></div><div class="value slide-in" style="--d:0.55s"><span class="value__n">03</span><h3>Générosité</h3><p>Partager nos talents, notre temps et nos idées, bien au-delà du brief.</p></div>
+      </div>
+    </div>
+    <figure class="corner-photo"><img loading="lazy" decoding="async" src="media/img-04.jpg" alt=""></figure></section>
+<section class="slide light textcard" id="strategie" data-index="5" aria-label="01 — Notre philosophie">
+    <div class="card">
+      <p class="eyebrow">01 — Notre philosophie</p>
+      <svg class="fit " viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet" aria-label="QUELLE EST NOTRE"><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs">QUELLE EST NOTRE</text></svg>
+      <svg class="fit " viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet" aria-label="STRATÉGIE ?"><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs">STRATÉGIE ?</text></svg>
+      <p class="lead up" style="--d:.6s">Une philosophie, une méthode et des expertises au service de la vérité de vos marques.</p>
+    </div></section>
+<section class="slide dark" id="truth-well-told" data-index="6" aria-label="Truth Well Told">
+    <div class="twt">
+      <img loading="lazy" decoding="async" class="twt__seal spin-in" src="media/img-01.png" alt="Truth Well Told">
+      <div>
+        <p class="eyebrow">Une vision intemporelle</p>
+        <h2 class="h-xl reveal-words"><span class="w" style="--i:0"><span>Truth</span></span> <span class="w" style="--i:1"><span>Well</span></span> <span class="w" style="--i:2"><span>Told</span></span></h2>
+        <p class="lead up" style="--d:.4s">Depuis 1912, cette conviction guide McCann dans le monde entier. À Conakry, elle tient en trois temps :</p>
+        <ol class="steps3">
+          <li class="slide-in" style="--d:.6s"><span>1</span>Quand la vérité est bien dite…</li>
+          <li class="slide-in" style="--d:.8s"><span>2</span>…elle touche les gens…</li>
+          <li class="slide-in invert" style="--d:1s"><span>3</span>…et elle a un impact positif.</li>
+        </ol>
+      </div>
+    </div></section>
+<section class="slide light" id="approche" data-index="7" aria-label="La vérité en action">
+    <div class="pad">
+      <p class="eyebrow">Notre approche</p>
+      <h2 class="h-xl reveal-words"><span class="w" style="--i:0"><span>La</span></span> <span class="w" style="--i:1"><span>vérité</span></span> <span class="w" style="--i:2"><span>en</span></span> <span class="w" style="--i:3"><span>action</span></span></h2>
+      <p class="lead up" style="--d:.3s">Une recherche collaborative pour trouver des vérités humaines puissantes, élaborer des stratégies holistiques et libérer la créativité des marques de nos clients.</p>
+      <div class="process"><div class="process__step up" style="--d:0.45s"><span class="process__n">01</span><h3>Stratégie</h3><p>Comprendre le business et les gens pour révéler la vérité humaine de la marque.</p></div><div class="process__step up" style="--d:0.6s"><span class="process__n">02</span><h3>Création</h3><p>Transformer cette vérité en une idée forte, simple et déclinable partout.</p></div><div class="process__step up" style="--d:0.75s"><span class="process__n">03</span><h3>Déploiement</h3><p>Activer l'idée sur les bons points de contact, au bon moment, au bon prix.</p></div><div class="process__step up" style="--d:0.8999999999999999s"><span class="process__n">04</span><h3>Évaluation</h3><p>Mesurer, apprendre et optimiser pour un impact durable.</p></div></div>
+    </div></section>
+<section class="slide dark" id="3c" data-index="8" aria-label="Les 3 C">
+    <div class="pad threec">
+      <div>
+        <p class="eyebrow">Notre méthode</p>
+        <h2 class="h-xl reveal-words"><span class="w" style="--i:0"><span>Les</span></span> <span class="w" style="--i:1"><span>3</span></span> <span class="w" style="--i:2"><span>C</span></span></h2>
+        <p class="lead up" style="--d:.3s">La vérité d'une marque se trouve à l'intersection de trois territoires.</p>
+        <div class="venn up" style="--d:.4s"><span class="c1">Culture</span><span class="c2">Category</span><span class="c3">Community</span><b>La vérité</b></div>
+      </div>
+      <div class="threec__list">
+        <div class="slide-in" style="--d:0.3s"><h3>Culture</h3><p>Ce qui anime la société guinéenne : ses codes, ses langues, ses fiertés et ses nouvelles tendances.</p></div><div class="slide-in" style="--d:0.5s"><h3>Category</h3><p>Les règles du marché et de la concurrence, pour mieux les comprendre… et les réinventer.</p></div><div class="slide-in" style="--d:0.7s"><h3>Community</h3><p>Les gens réels derrière les cibles : leurs besoins, leurs rêves, leurs mots.</p></div>
+      </div>
+    </div></section>
+<section class="slide light" id="expertises" data-index="9" aria-label="Expertises">
+    <div class="pad">
+      <p class="eyebrow">Un collectif d'expertises</p>
+      <h2 class="h-xl reveal-words"><span class="w" style="--i:0"><span>Une</span></span> <span class="w" style="--i:1"><span>expertise</span></span> <span class="w" style="--i:2"><span>collective</span></span></h2>
+      <div class="grid8"><div class="tile up" style="--d:0.2s"><span>01</span><h3>Conseil & Stratégie</h3><p>Plateformes de marque, stratégie de communication.</p></div><div class="tile up" style="--d:0.27s"><span>02</span><h3>Individus & Data</h3><p>Insights consommateurs, études, mesure.</p></div><div class="tile up" style="--d:0.34s"><span>03</span><h3>Publicité & Digital</h3><p>Campagnes 360°, social media, performance.</p></div><div class="tile up" style="--d:0.41000000000000003s"><span>04</span><h3>Design & Branding</h3><p>Identités, packaging, design d'espaces.</p></div><div class="tile up" style="--d:0.48000000000000004s"><span>05</span><h3>Media</h3><p>Planning et achat média : TV, radio, OOH, digital.</p></div><div class="tile up" style="--d:0.55s"><span>06</span><h3>Production</h3><p>Films, photo, 3D et animation, en interne.</p></div><div class="tile up" style="--d:0.6200000000000001s"><span>07</span><h3>Expérience</h3><p>Événementiel, activation terrain, retail.</p></div><div class="tile up" style="--d:0.6900000000000001s"><span>08</span><h3>Influence & RP</h3><p>Relations presse, influenceurs, prise de parole.</p></div></div>
+    </div></section>
+<section class="slide dark" id="pourquoi" data-index="10" aria-label="Pourquoi nous">
+    <div class="pad">
+      <p class="eyebrow">Pourquoi McCann Conakry ?</p>
+      <div class="why"><div class="why__item slide-in" style="--d:0.15s"><span>01</span><h3>La force d'un réseau mondial</h3><p>Les méthodes, outils et inspirations de McCann Worldgroup, présent dans plus de 100 pays.</p></div><div class="why__item slide-in" style="--d:0.3s"><span>02</span><h3>Un ancrage local profond</h3><p>Plus de 14 ans aux côtés des leaders locaux, au plus près des consommateurs guinéens.</p></div><div class="why__item slide-in" style="--d:0.44999999999999996s"><span>03</span><h3>Une offre intégrée à 360°</h3><p>De la stratégie à la production 3D : un seul interlocuteur pour tous vos points de contact.</p></div><div class="why__item slide-in" style="--d:0.6s"><span>04</span><h3>Une créativité récompensée</h3><p>Or, Bronze et Shortlist aux African Cristal Festival, pour Orange et Sobragui.</p></div></div>
+    </div></section>
+<section class="slide dark textcard" id="realisations" data-index="11" aria-label="02 — Nos références">
+    <div class="card">
+      <p class="eyebrow">02 — Nos références</p>
+      <svg class="fit " viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet" aria-label="CE QUE NOUS"><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs">CE QUE NOUS</text></svg>
+      <svg class="fit " viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet" aria-label="RÉALISONS COMPTE"><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs">RÉALISONS COMPTE</text></svg>
+      <p class="lead up" style="--d:.6s">Une sélection de campagnes, packagings et productions pour les leaders guinéens.</p>
+    </div></section>
+<section class="slide light" id="clients" data-index="12" aria-label="Clients">
+    <div class="pad">
+      <p class="eyebrow">Télécoms & Fintech · Banque & Microfinance · Grande consommation · Hôtellerie · Industrie & Services</p>
+      <h2 class="h-xl reveal-words"><span class="w" style="--i:0"><span>Ils</span></span> <span class="w" style="--i:1"><span>nous</span></span> <span class="w" style="--i:2"><span>font</span></span> <span class="w" style="--i:3"><span>confiance</span></span></h2>
+      <div class="logos up" style="--d:.35s"><img loading="lazy" decoding="async" src="media/img-05.jpg" alt="Logos clients : Orange, Orange Money, Société Générale, SMB, Sobragui, Fiduxis, Sheraton, Star, Friesland Campina, Afdal, Comaguis, BSIC, Akiba, UMS, Atlantic View Hotel, YUP, OMIG, Sheraton Grand, CEG, GB Foods, SRC, EPC Groupe"></div>
+    </div></section>
+<section class="slide case" id="cas-1" data-index="13" aria-label="Orange — Campagne Ramadan">
+      <div class="case__bg" data-bg="media/bg-01.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 2.9961 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:0.9990 1 0;aspect-ratio:0.9990;--k:0" src="media/img-06.jpg" alt="Orange — Campagne Ramadan"><img loading="lazy" decoding="async" class="piece" style="flex:1.9970 1 0;aspect-ratio:1.9970;--k:1" src="media/img-07.jpg" alt="Orange — Campagne Ramadan"></div></div>
+      <button class="case__text" data-dialog="case-0">
+        <span class="eyebrow">01 / 16 — Télécoms</span>
+        <span class="case__title">Orange</span>
+        <span class="case__subtitle">Campagne Ramadan</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-0">
+        <div class="dlg__head"><h2>Orange</h2><h3>Campagne Ramadan</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Pendant le mois sacré, ce qui compte vraiment, ce sont les moments partagés avec ceux qu'on aime.</p></div><div><h4>Truth Well Told</h4><p>« Les moments les plus importants sont ceux du partage » : une campagne de saison sincère, ancrée dans les valeurs de partage.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 2.9961 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:0.9990 1 0;aspect-ratio:0.9990;--k:0" src="media/img-06.jpg" alt="Orange — Campagne Ramadan"><img loading="lazy" decoding="async" class="piece" style="flex:1.9970 1 0;aspect-ratio:1.9970;--k:1" src="media/img-07.jpg" alt="Orange — Campagne Ramadan"></div></div>
+      </template></section>
+<section class="slide case" id="cas-2" data-index="14" aria-label="Orange — Campagne Réseau">
+      <div class="case__bg" data-bg="media/bg-02.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 2.5332 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3321 1 0;aspect-ratio:1.3321;--k:0" src="media/img-08.jpg" alt="Orange — Campagne Réseau"><img loading="lazy" decoding="async" class="piece" style="flex:1.2011 1 0;aspect-ratio:1.2011;--k:1" src="media/img-09.jpg" alt="Orange — Campagne Réseau"></div></div>
+      <button class="case__text" data-dialog="case-1">
+        <span class="eyebrow">02 / 16 — Télécoms</span>
+        <span class="case__title">Orange</span>
+        <span class="case__subtitle">Campagne Réseau</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-1">
+        <div class="dlg__head"><h2>Orange</h2><h3>Campagne Réseau</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Un réseau ne vaut que par les liens qu'il permet de garder, où que l'on soit en Guinée.</p></div><div><h4>Truth Well Told</h4><p>« Entendre mes proches où que je sois » : la couverture de toutes les préfectures racontée par le lien humain.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 2.5332 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3321 1 0;aspect-ratio:1.3321;--k:0" src="media/img-08.jpg" alt="Orange — Campagne Réseau"><img loading="lazy" decoding="async" class="piece" style="flex:1.2011 1 0;aspect-ratio:1.2011;--k:1" src="media/img-09.jpg" alt="Orange — Campagne Réseau"></div></div>
+      </template></section>
+<section class="slide case" id="cas-3" data-index="15" aria-label="Orange — Internet illimité">
+      <div class="case__bg" data-bg="media/bg-03.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><img loading="lazy" decoding="async" class="case__visual" src="media/bg-03.jpg" alt="Orange — Internet illimité"></div>
+      <button class="case__text" data-dialog="case-2">
+        <span class="eyebrow">03 / 16 — Télécoms</span>
+        <span class="case__title">Orange</span>
+        <span class="case__subtitle">Internet illimité</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-2">
+        <div class="dlg__head"><h2>Orange</h2><h3>Internet illimité</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>À la maison, la connexion est devenue un moment de vie partagé en famille.</p></div><div><h4>Truth Well Told</h4><p>« À la maison, la joie mougnonma ! » : la famille réunie autour d'une connexion sans limite.</p></div></div>
+        <div class="dlg__media"><img loading="lazy" decoding="async" src="media/bg-03.jpg" alt=""></div>
+      </template></section>
+<section class="slide case" id="cas-4" data-index="16" aria-label="Orange Micro Finance — Campagne de lancement">
+      <div class="case__bg" data-bg="media/bg-04.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 3.0010 + 2 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.0010 1 0;aspect-ratio:1.0010;--k:0" src="media/img-10.jpg" alt="Orange Micro Finance — Campagne de lancement"><img loading="lazy" decoding="async" class="piece" style="flex:1.0000 1 0;aspect-ratio:1.0000;--k:1" src="media/img-11.jpg" alt="Orange Micro Finance — Campagne de lancement"><img loading="lazy" decoding="async" class="piece" style="flex:1.0000 1 0;aspect-ratio:1.0000;--k:2" src="media/img-12.jpg" alt="Orange Micro Finance — Campagne de lancement"></div></div>
+      <button class="case__text" data-dialog="case-3">
+        <span class="eyebrow">04 / 16 — Fintech</span>
+        <span class="case__title">Orange Micro Finance</span>
+        <span class="case__subtitle">Campagne de lancement</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-3">
+        <div class="dlg__head"><h2>Orange Micro Finance</h2><h3>Campagne de lancement</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Épargner et emprunter doit être aussi simple qu'envoyer un message.</p></div><div><h4>Truth Well Told</h4><p>Deux produits simples, Épargne Tik Tak et Crédit Tik Tak, incarnés par des Guinéens du quotidien.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 3.0010 + 2 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.0010 1 0;aspect-ratio:1.0010;--k:0" src="media/img-10.jpg" alt="Orange Micro Finance — Campagne de lancement"><img loading="lazy" decoding="async" class="piece" style="flex:1.0000 1 0;aspect-ratio:1.0000;--k:1" src="media/img-11.jpg" alt="Orange Micro Finance — Campagne de lancement"><img loading="lazy" decoding="async" class="piece" style="flex:1.0000 1 0;aspect-ratio:1.0000;--k:2" src="media/img-12.jpg" alt="Orange Micro Finance — Campagne de lancement"></div></div>
+      </template></section>
+<section class="slide case" id="cas-5" data-index="17" aria-label="Sobragui — Repositionnement Guiluxe">
+      <div class="case__bg" data-bg="media/bg-05.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><img loading="lazy" decoding="async" class="case__visual" src="media/bg-05.jpg" alt="Sobragui — Repositionnement Guiluxe"></div>
+      <button class="case__text" data-dialog="case-4">
+        <span class="eyebrow">05 / 16 — Boissons</span>
+        <span class="case__title">Sobragui</span>
+        <span class="case__subtitle">Repositionnement Guiluxe</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-4">
+        <div class="dlg__head"><h2>Sobragui</h2><h3>Repositionnement Guiluxe</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>En Guinée, la joie se vit ensemble, et elle a le goût de chez nous.</p></div><div><h4>Truth Well Told</h4><p>« Partageons la joie avec Guiluxe » : une marque fièrement guinéenne, au centre des moments entre amis.</p></div></div>
+        <div class="dlg__media"><img loading="lazy" decoding="async" src="media/bg-05.jpg" alt=""></div>
+      </template></section>
+<section class="slide case" id="cas-6" data-index="18" aria-label="Sobragui — Nouvelles bouteilles Guini">
+      <div class="case__bg" data-bg="media/bg-06.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><img loading="lazy" decoding="async" class="case__visual" src="media/bg-06.jpg" alt="Sobragui — Nouvelles bouteilles Guini"></div>
+      <button class="case__text" data-dialog="case-5">
+        <span class="eyebrow">06 / 16 — Boissons</span>
+        <span class="case__title">Sobragui</span>
+        <span class="case__subtitle">Nouvelles bouteilles Guini</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-5">
+        <div class="dlg__head"><h2>Sobragui</h2><h3>Nouvelles bouteilles Guini</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Quand on change ce qu'ils aiment, les consommateurs ont besoin d'être rassurés.</p></div><div><h4>Truth Well Told</h4><p>« Nouvelle bouteille, même goût » : un message clair et rassurant, une mise en scène premium de toute la gamme.</p></div></div>
+        <div class="dlg__media"><img loading="lazy" decoding="async" src="media/bg-06.jpg" alt=""></div>
+      </template></section>
+<section class="slide case" id="cas-7" data-index="19" aria-label="Sobragui — Campagnes produits en 3D">
+      <div class="case__bg" data-bg="media/bg-07.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 2.7569 + 2 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3506 1 0;aspect-ratio:1.3506;--k:0" src="media/img-13.jpg" alt="Sobragui — Campagnes produits en 3D"><img loading="lazy" decoding="async" class="piece" style="flex:1.0000 1 0;aspect-ratio:1.0000;--k:1" src="media/img-14.jpg" alt="Sobragui — Campagnes produits en 3D"><img loading="lazy" decoding="async" class="piece" style="flex:0.4063 1 0;aspect-ratio:0.4063;--k:2" src="media/img-15.jpg" alt="Sobragui — Campagnes produits en 3D"></div></div>
+      <button class="case__text" data-dialog="case-6">
+        <span class="eyebrow">07 / 16 — Boissons</span>
+        <span class="case__title">Sobragui</span>
+        <span class="case__subtitle">Campagnes produits en 3D</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-6">
+        <div class="dlg__head"><h2>Sobragui</h2><h3>Campagnes produits en 3D</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>En rayon comme en affichage, le produit doit donner envie au premier regard.</p></div><div><h4>Truth Well Told</h4><p>Une production 3D intégrée : visuels hyperréalistes pour XXL Energy, Doppel Munich et Castel, déclinables sur tous les supports.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 2.7569 + 2 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3506 1 0;aspect-ratio:1.3506;--k:0" src="media/img-13.jpg" alt="Sobragui — Campagnes produits en 3D"><img loading="lazy" decoding="async" class="piece" style="flex:1.0000 1 0;aspect-ratio:1.0000;--k:1" src="media/img-14.jpg" alt="Sobragui — Campagnes produits en 3D"><img loading="lazy" decoding="async" class="piece" style="flex:0.4063 1 0;aspect-ratio:0.4063;--k:2" src="media/img-15.jpg" alt="Sobragui — Campagnes produits en 3D"></div></div>
+      </template></section>
+<section class="slide case" id="cas-8" data-index="20" aria-label="Sobragui — Animations produits en 3D">
+      <div class="case__bg" data-bg="media/bg-08.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__videos"><video muted loop playsinline data-src="v1" poster="media/img-16.jpg"></video><video muted loop playsinline data-src="v2" poster="media/bg-08.jpg"></video></div></div>
+      <button class="case__text" data-dialog="case-7">
+        <span class="eyebrow">08 / 16 — Boissons</span>
+        <span class="case__title">Sobragui</span>
+        <span class="case__subtitle">Animations produits en 3D</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-7">
+        <div class="dlg__head"><h2>Sobragui</h2><h3>Animations produits en 3D</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Un produit qui bouge capte l'attention bien plus qu'une image fixe.</p></div><div><h4>Truth Well Told</h4><p>Des films 3D produits en interne, pour la bière Sobragui et la gamme Guini.</p></div></div>
+        <div class="dlg__media"><video controls playsinline data-src="v1" poster="media/img-16.jpg"></video><video controls playsinline data-src="v2" poster="media/bg-08.jpg"></video></div>
+      </template></section>
+<section class="slide case" id="cas-9" data-index="21" aria-label="Friesland Campina — Campagne OMELA">
+      <div class="case__bg" data-bg="media/bg-09.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 3.0529 + 2 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3294 1 0;aspect-ratio:1.3294;--k:0" src="media/img-17.jpg" alt="Friesland Campina — Campagne OMELA"><img loading="lazy" decoding="async" class="piece" style="flex:0.7156 1 0;aspect-ratio:0.7156;--k:1" src="media/img-18.jpg" alt="Friesland Campina — Campagne OMELA"><img loading="lazy" decoding="async" class="piece" style="flex:1.0079 1 0;aspect-ratio:1.0079;--k:2" src="media/img-19.jpg" alt="Friesland Campina — Campagne OMELA"></div></div>
+      <button class="case__text" data-dialog="case-8">
+        <span class="eyebrow">09 / 16 — Produits laitiers</span>
+        <span class="case__title">Friesland Campina</span>
+        <span class="case__subtitle">Campagne OMELA</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-8">
+        <div class="dlg__head"><h2>Friesland Campina</h2><h3>Campagne OMELA</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Le lait est le produit que toute la famille partage, du petit-déjeuner au dessert.</p></div><div><h4>Truth Well Told</h4><p>« C'est bon pour tout le monde » : une signature simple, généreuse et inclusive.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 3.0529 + 2 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3294 1 0;aspect-ratio:1.3294;--k:0" src="media/img-17.jpg" alt="Friesland Campina — Campagne OMELA"><img loading="lazy" decoding="async" class="piece" style="flex:0.7156 1 0;aspect-ratio:0.7156;--k:1" src="media/img-18.jpg" alt="Friesland Campina — Campagne OMELA"><img loading="lazy" decoding="async" class="piece" style="flex:1.0079 1 0;aspect-ratio:1.0079;--k:2" src="media/img-19.jpg" alt="Friesland Campina — Campagne OMELA"></div></div>
+      </template></section>
+<section class="slide case" id="cas-10" data-index="22" aria-label="Sogecile — Campagne Coyah">
+      <div class="case__bg" data-bg="media/bg-10.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><img loading="lazy" decoding="async" class="case__visual" src="media/bg-10.jpg" alt="Sogecile — Campagne Coyah"></div>
+      <button class="case__text" data-dialog="case-9">
+        <span class="eyebrow">10 / 16 — Eau minérale</span>
+        <span class="case__title">Sogecile</span>
+        <span class="case__subtitle">Campagne Coyah</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-9">
+        <div class="dlg__head"><h2>Sogecile</h2><h3>Campagne Coyah</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Les Guinéens sont fiers de ce que leur terre a de plus pur.</p></div><div><h4>Truth Well Told</h4><p>« Guinéenne par nature » : la fierté nationale et une nature généreuse au service d'une eau pure et légère.</p></div></div>
+        <div class="dlg__media"><img loading="lazy" decoding="async" src="media/bg-10.jpg" alt=""></div>
+      </template></section>
+<section class="slide case" id="cas-11" data-index="23" aria-label="Comaguis — Packaging Sukara">
+      <div class="case__bg" data-bg="media/bg-11.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 1.9113 + 0 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece piece--grid" style="flex:1.9113 1 0;aspect-ratio:1.9113;--k:0" src="media/img-02.png" alt="Comaguis — Packaging Sukara"></div></div>
+      <button class="case__text" data-dialog="case-10">
+        <span class="eyebrow">11 / 16 — Grande consommation</span>
+        <span class="case__title">Comaguis</span>
+        <span class="case__subtitle">Packaging Sukara</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-10">
+        <div class="dlg__head"><h2>Comaguis</h2><h3>Packaging Sukara</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>En rayon, une marque qu'on ne reconnaît pas en une seconde n'existe pas.</p></div><div><h4>Truth Well Told</h4><p>Une identité jaune éclatante et un personnage attachant, déclinés sur toute la gamme : morceaux, poudre, sticks.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 1.9113 + 0 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece piece--grid" style="flex:1.9113 1 0;aspect-ratio:1.9113;--k:0" src="media/img-02.png" alt="Comaguis — Packaging Sukara"></div></div>
+      </template></section>
+<section class="slide case" id="cas-12" data-index="24" aria-label="Afdal — Packaging Bathé">
+      <div class="case__bg" data-bg="media/bg-12.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 4.8121 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:2.0135 1 0;aspect-ratio:2.0135;--k:0" src="media/img-20.jpg" alt="Afdal — Packaging Bathé"><img loading="lazy" decoding="async" class="piece" style="flex:2.7986 1 0;aspect-ratio:2.7986;--k:1" src="media/img-21.jpg" alt="Afdal — Packaging Bathé"></div></div>
+      <button class="case__text" data-dialog="case-11">
+        <span class="eyebrow">12 / 16 — Grande consommation</span>
+        <span class="case__title">Afdal</span>
+        <span class="case__subtitle">Packaging Bathé</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-11">
+        <div class="dlg__head"><h2>Afdal</h2><h3>Packaging Bathé</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Les consommateurs font confiance aux visages qui leur ressemblent.</p></div><div><h4>Truth Well Told</h4><p>Un packaging chaleureux et identifiable, porté par un personnage guinéen et des codes couleur forts.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 4.8121 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:2.0135 1 0;aspect-ratio:2.0135;--k:0" src="media/img-20.jpg" alt="Afdal — Packaging Bathé"><img loading="lazy" decoding="async" class="piece" style="flex:2.7986 1 0;aspect-ratio:2.7986;--k:1" src="media/img-21.jpg" alt="Afdal — Packaging Bathé"></div></div>
+      </template></section>
+<section class="slide case" id="cas-13" data-index="25" aria-label="Akiba — Lancement de One Cash">
+      <div class="case__bg" data-bg="media/bg-13.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 2.6637 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3294 1 0;aspect-ratio:1.3294;--k:0" src="media/img-22.jpg" alt="Akiba — Lancement de One Cash"><img loading="lazy" decoding="async" class="piece" style="flex:1.3343 1 0;aspect-ratio:1.3343;--k:1" src="media/img-23.jpg" alt="Akiba — Lancement de One Cash"></div></div>
+      <button class="case__text" data-dialog="case-12">
+        <span class="eyebrow">13 / 16 — Microfinance</span>
+        <span class="case__title">Akiba</span>
+        <span class="case__subtitle">Lancement de One Cash</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-12">
+        <div class="dlg__head"><h2>Akiba</h2><h3>Lancement de One Cash</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Tout le monde peut épargner, même un peu, si on lui en donne le moyen.</p></div><div><h4>Truth Well Told</h4><p>« Mon épargne, petit à petit » : des visages proches et un ton encourageant.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 2.6637 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3294 1 0;aspect-ratio:1.3294;--k:0" src="media/img-22.jpg" alt="Akiba — Lancement de One Cash"><img loading="lazy" decoding="async" class="piece" style="flex:1.3343 1 0;aspect-ratio:1.3343;--k:1" src="media/img-23.jpg" alt="Akiba — Lancement de One Cash"></div></div>
+      </template></section>
+<section class="slide case" id="cas-14" data-index="26" aria-label="Akiba — Branding d'agence">
+      <div class="case__bg" data-bg="media/bg-14.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 2.9375 + 2 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece piece--grid" style="flex:1.5860 1 0;aspect-ratio:1.5860;--k:0" src="media/img-03.png" alt="Akiba — Branding d'agence"><img loading="lazy" decoding="async" class="piece" style="flex:0.6761 1 0;aspect-ratio:0.6761;--k:1" src="media/img-24.jpg" alt="Akiba — Branding d'agence"><img loading="lazy" decoding="async" class="piece" style="flex:0.6754 1 0;aspect-ratio:0.6754;--k:2" src="media/img-25.jpg" alt="Akiba — Branding d'agence"></div></div>
+      <button class="case__text" data-dialog="case-13">
+        <span class="eyebrow">14 / 16 — Microfinance</span>
+        <span class="case__title">Akiba</span>
+        <span class="case__subtitle">Branding d'agence</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-13">
+        <div class="dlg__head"><h2>Akiba</h2><h3>Branding d'agence</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>La confiance dans une banque commence dès la porte de l'agence.</p></div><div><h4>Truth Well Told</h4><p>Conception des espaces (façade, accueil, guichets) et visuels dédiés aux femmes et aux jeunes.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 2.9375 + 2 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece piece--grid" style="flex:1.5860 1 0;aspect-ratio:1.5860;--k:0" src="media/img-03.png" alt="Akiba — Branding d'agence"><img loading="lazy" decoding="async" class="piece" style="flex:0.6761 1 0;aspect-ratio:0.6761;--k:1" src="media/img-24.jpg" alt="Akiba — Branding d'agence"><img loading="lazy" decoding="async" class="piece" style="flex:0.6754 1 0;aspect-ratio:0.6754;--k:2" src="media/img-25.jpg" alt="Akiba — Branding d'agence"></div></div>
+      </template></section>
+<section class="slide case" id="cas-15" data-index="27" aria-label="SGBG — Campagne 30 ans">
+      <div class="case__bg" data-bg="media/bg-15.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 2.0785 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3305 1 0;aspect-ratio:1.3305;--k:0" src="media/img-26.jpg" alt="SGBG — Campagne 30 ans"><img loading="lazy" decoding="async" class="piece" style="flex:0.7481 1 0;aspect-ratio:0.7481;--k:1" src="media/img-27.jpg" alt="SGBG — Campagne 30 ans"></div></div>
+      <button class="case__text" data-dialog="case-14">
+        <span class="eyebrow">15 / 16 — Banque</span>
+        <span class="case__title">SGBG</span>
+        <span class="case__subtitle">Campagne 30 ans</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-14">
+        <div class="dlg__head"><h2>SGBG</h2><h3>Campagne 30 ans</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Trente ans de présence, c'est d'abord trente ans d'histoires vécues ensemble.</p></div><div><h4>Truth Well Told</h4><p>« 30 années de Wontanara » : trois décennies d'un partenariat construit ensemble avec les Guinéens.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 2.0785 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3305 1 0;aspect-ratio:1.3305;--k:0" src="media/img-26.jpg" alt="SGBG — Campagne 30 ans"><img loading="lazy" decoding="async" class="piece" style="flex:0.7481 1 0;aspect-ratio:0.7481;--k:1" src="media/img-27.jpg" alt="SGBG — Campagne 30 ans"></div></div>
+      </template></section>
+<section class="slide case" id="cas-16" data-index="28" aria-label="BSIC — Lancement Bank to Wallet">
+      <div class="case__bg" data-bg="media/bg-16.jpg"></div><span class="case__overlay"></span>
+      <div class="case__stage"><div class="case__row" style="width:min(100%, calc(50vh * 2.6648 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3324 1 0;aspect-ratio:1.3324;--k:0" src="media/img-28.jpg" alt="BSIC — Lancement Bank to Wallet"><img loading="lazy" decoding="async" class="piece" style="flex:1.3324 1 0;aspect-ratio:1.3324;--k:1" src="media/img-29.jpg" alt="BSIC — Lancement Bank to Wallet"></div></div>
+      <button class="case__text" data-dialog="case-15">
+        <span class="eyebrow">16 / 16 — Banque</span>
+        <span class="case__title">BSIC</span>
+        <span class="case__subtitle">Lancement Bank to Wallet</span>
+        <span class="cta">Découvrir le cas +</span>
+      </button>
+      <template id="case-15">
+        <div class="dlg__head"><h2>BSIC</h2><h3>Lancement Bank to Wallet</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Les Guinéens vivent sur leur mobile : leur banque doit y être aussi.</p></div><div><h4>Truth Well Told</h4><p>« Ma banque en un clic » : Yèki Banking, la banque à portée de main avec Orange Money.</p></div></div>
+        <div class="dlg__media"><div class="dlg__row" style="width:min(100%, calc(68vh * 2.6648 + 1 * var(--pgap)))"><img loading="lazy" decoding="async" class="piece" style="flex:1.3324 1 0;aspect-ratio:1.3324;--k:0" src="media/img-28.jpg" alt="BSIC — Lancement Bank to Wallet"><img loading="lazy" decoding="async" class="piece" style="flex:1.3324 1 0;aspect-ratio:1.3324;--k:1" src="media/img-29.jpg" alt="BSIC — Lancement Bank to Wallet"></div></div>
+      </template></section>
+<section class="slide light textcard" id="distinctions" data-index="29" aria-label="03 — Nos distinctions">
+    <div class="card">
+      <p class="eyebrow">03 — Nos distinctions · African Cristal Festival</p>
+      <svg class="fit " viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet" aria-label="UNE CRÉATIVITÉ"><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs">UNE CRÉATIVITÉ</text></svg>
+      <svg class="fit " viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet" aria-label="RÉCOMPENSÉE"><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs">RÉCOMPENSÉE</text></svg>
+      <div class="awards"><div class="award up" style="--d:0.5s"><b>Or</b><span>Cristal 2015</span><h3>Orange</h3><p>« Le Syli nous rassemble »</p></div><div class="award up" style="--d:0.65s"><b>Bronze</b><span>Cristal 2018</span><h3>Sobragui</h3><p>Guini — Spot TV</p></div><div class="award up" style="--d:0.8s"><b>Shortlist</b><span>Cristal 2018</span><h3>Orange</h3><p>Campagne 10 ans</p></div></div>
+    </div></section>
+<section class="slide case film" id="film-1" data-index="30" aria-label="Orange — Le Syli nous rassemble">
+      <div class="film__bg"><video muted loop playsinline data-src="v3" poster="media/img-30.jpg"></video></div><span class="case__overlay"></span>
+      <button class="case__text" data-dialog="film-0">
+        <span class="eyebrow">Cristal d'Or — 2015 · African Cristal Festival</span>
+        <span class="case__title">Orange</span>
+        <span class="case__subtitle">Le Syli nous rassemble</span>
+        <span class="cta">Voir le film +</span>
+      </button>
+      <template id="film-0">
+        <div class="dlg__head"><h2>Orange</h2><h3>Le Syli nous rassemble</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Le football est ce qui rassemble tous les Guinéens, au-delà de toutes les différences.</p></div><div><h4>Truth Well Told</h4><p>Une campagne fédératrice autour de l'équipe nationale, qui a rassemblé tout un pays derrière le Syli.</p></div></div>
+        <div class="dlg__media dlg__media--one"><video controls playsinline data-src="v3" poster="media/img-30.jpg"></video></div>
+        <p class="dlg__award">Cristal d'Or — 2015 — African Cristal Festival</p>
+      </template></section>
+<section class="slide case film" id="film-2" data-index="31" aria-label="Sobragui — Guini — Spot TV">
+      <div class="film__bg"><video muted loop playsinline data-src="v4" poster="media/img-31.jpg"></video></div><span class="case__overlay"></span>
+      <button class="case__text" data-dialog="film-1">
+        <span class="eyebrow">Cristal de Bronze — 2018 · African Cristal Festival</span>
+        <span class="case__title">Sobragui</span>
+        <span class="case__subtitle">Guini — Spot TV</span>
+        <span class="cta">Voir le film +</span>
+      </button>
+      <template id="film-1">
+        <div class="dlg__head"><h2>Sobragui</h2><h3>Guini — Spot TV</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>La fraîcheur, c'est un moment de plaisir que l'on s'offre et que l'on partage.</p></div><div><h4>Truth Well Told</h4><p>Le film qui a installé Guini comme la boisson du plaisir et de la fraîcheur en Guinée.</p></div></div>
+        <div class="dlg__media dlg__media--one"><video controls playsinline data-src="v4" poster="media/img-31.jpg"></video></div>
+        <p class="dlg__award">Cristal de Bronze — 2018 — African Cristal Festival</p>
+      </template></section>
+<section class="slide case film" id="film-3" data-index="32" aria-label="Orange — Campagne 10 ans">
+      <div class="film__bg"><video muted loop playsinline data-src="v5" poster="media/img-32.jpg"></video></div><span class="case__overlay"></span>
+      <button class="case__text" data-dialog="film-2">
+        <span class="eyebrow">Shortlist — 2018 · African Cristal Festival</span>
+        <span class="case__title">Orange</span>
+        <span class="case__subtitle">Campagne 10 ans</span>
+        <span class="cta">Voir le film +</span>
+      </button>
+      <template id="film-2">
+        <div class="dlg__head"><h2>Orange</h2><h3>Campagne 10 ans</h3></div>
+        <div class="dlg__straplines"><div><h4>Truth</h4><p>Dix ans, c'est une histoire commune entre une marque et un pays.</p></div><div><h4>Truth Well Told</h4><p>Dix ans d'histoire commune entre Orange et la Guinée, racontés à travers les paysages et les gens du pays.</p></div></div>
+        <div class="dlg__media dlg__media--one"><video controls playsinline data-src="v5" poster="media/img-32.jpg"></video></div>
+        <p class="dlg__award">Shortlist — 2018 — African Cristal Festival</p>
+      </template></section>
+<section class="slide light split" id="prochaine-etape" data-index="33" aria-label="Et maintenant ?">
+    <div class="half-content half-content--left">
+      <p class="eyebrow">Et maintenant ?</p>
+      <h2 class="h-xl reveal-words"><span class="w" style="--i:0"><span>Et</span></span> <span class="w" style="--i:1"><span>si</span></span> <span class="w" style="--i:2"><span>votre</span></span> <span class="w" style="--i:3"><span>marque</span></span> <span class="w" style="--i:4"><span>était</span></span> <span class="w" style="--i:5"><span>notre</span></span> <span class="w" style="--i:6"><span>prochaine</span></span> <span class="w" style="--i:7"><span>vérité</span></span> <span class="w" style="--i:8"><span>bien</span></span> <span class="w" style="--i:9"><span>dite</span></span> <span class="w" style="--i:10"><span>?</span></span></h2>
+      <ol class="next">
+        <li class="slide-in" style="--d:0.7s"><span>01</span><div><h3>Votre brief</h3><p>Un échange pour comprendre vos enjeux business et vos ambitions.</p></div></li><li class="slide-in" style="--d:0.85s"><span>02</span><div><h3>Atelier « Vérité »</h3><p>Une immersion avec vos équipes pour révéler la vérité de votre marque.</p></div></li><li class="slide-in" style="--d:1s"><span>03</span><div><h3>Recommandation</h3><p>Une stratégie et des pistes créatives, prêtes à déployer.</p></div></li>
+      </ol>
+      <a class="cta cta--line up" style="--d:1.3s" href="https://www.youtube.com/@mccannconakry2753/featured" target="_blank" rel="noopener">Tous nos films sur YouTube ↗</a>
+    </div>
+    <figure class="half half--right"><img loading="lazy" decoding="async" src="media/img-33.jpg" alt=""></figure></section>
+<section class="slide dark textcard" id="merci" data-index="34" aria-label="Merci">
+    <div class="card card--center">
+      <svg class="fit " viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet" aria-label="WONOUWALI"><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs">WONOUWALI</text></svg>
+      <p class="lead up" style="--d:.5s">Merci, en soussou.</p>
+      <div class="end-logo up" style="--d:.8s"><svg class="" viewBox="0 0 1825 437" aria-label="McCann" role="img"><path d="M0 4.28125H158.317L197.443 223.105L237.777 4.28125H393.639V432.164H281.786L283.623 181.551L231.057 432.164H160.154L107.588 181.551L109.425 432.164H0V4.28125Z" fill="currentColor"/><path d="M545.237 436.441C460.881 436.441 404.652 380.816 404.652 283.02C404.652 185.224 461.498 130.203 547.691 130.203C564.807 130.203 584.363 133.865 594.758 140.598V242.673C584.363 231.057 573.364 224.941 556.249 224.941C528.738 224.941 507.961 246.952 507.961 284.845C507.961 322.737 528.738 345.365 556.249 345.365C572.747 345.365 583.76 340.469 594.758 330.087V426.059C580.701 433.396 563.586 436.455 545.25 436.455L545.237 436.441Z" fill="currentColor"/><path d="M787.906 436.44C679.098 436.44 607.578 357.584 607.578 218.22C607.578 78.8565 680.332 0 790.964 0C816.02 0 839.869 4.89584 858.808 14.6741V138.76C844.134 123.482 828.24 113.704 802.567 113.704C759.778 113.704 729.21 150.993 729.21 219.454C729.21 287.915 759.778 325.204 804.391 325.204C828.226 325.204 845.341 317.264 858.795 303.193V421.78C839.238 432.779 814.169 436.454 787.893 436.454L787.906 436.44Z" fill="currentColor"/><path d="M868.602 432.164L952.958 4.28125H1109.44L1194.41 432.164H1073.99L1064.81 371.04H989.629L979.851 432.164H868.602ZM1051.37 283.626L1027.54 127.147L1003.08 283.626H1051.37Z" fill="currentColor"/><path d="M1204.18 4.28125H1329.49L1399.17 220.047L1394.89 4.28125H1504.92V432.164H1382.67L1309.93 205.386L1313.6 432.164H1204.18V4.28125Z" fill="currentColor"/><path d="M1523.27 4.28125H1648.58L1718.26 220.047L1713.98 4.28125H1824.01V432.164H1701.76L1629.02 205.386L1632.69 432.164H1523.27V4.28125Z" fill="currentColor"/></svg><span>Conakry</span></div>
+    </div></section>
+</main>
+<div id="dlg" role="dialog" aria-modal="true" aria-label="Détail"><button class="dlg__close" id="dlgClose">Fermer ✕</button><div id="dlgBody"></div></div>
+<div class="progress" id="progress"></div>
+<script>window.VIDEO_SRC={v1:"media/v1.mp4",v2:"media/v2.mp4",v3:"media/v3.mp4",v4:"media/v4.mp4",v5:"media/v5.mp4"};</script>
+<script>
+(() => {
+  const deck = document.getElementById("deck");
+  const slides = [...deck.querySelectorAll(".slide")];
+  const count = document.getElementById("count"), progress = document.getElementById("progress");
+  const total = slides.length;
+  let current = 0;
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // Video blobs: embedded once as base64, decoded on demand
+  const blobCache = {};
+  function videoUrl(id) {
+    if (window.VIDEO_SRC) return window.VIDEO_SRC[id] || null;
+    if (blobCache[id]) return blobCache[id];
+    const el = document.getElementById("data-" + id);
+    if (!el) return null;
+    const bin = atob(el.textContent.trim());
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return (blobCache[id] = URL.createObjectURL(new Blob([bytes], { type: el.dataset.type })));
+  }
+  function bg(root) { if (root) root.querySelectorAll("[data-bg]").forEach((e) => { if (!e.style.backgroundImage) e.style.backgroundImage = "url('" + e.dataset.bg + "')"; }); }
+  function hydrate(root) {
+    bg(root);
+    root.querySelectorAll("video[data-src]").forEach((v) => { if (!v.src) { const u = videoUrl(v.dataset.src); if (u) v.src = u; } });
+  }
+
+  // Count-up numbers
+  function countUp(el) {
+    if (el.dataset.done) return; el.dataset.done = 1;
+    const end = +el.dataset.count, suf = el.dataset.suffix || "", start = el.hasAttribute("data-plain") ? end - 14 : 0;
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = Math.round(start + (end - start) * e) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      const s = en.target;
+      if (en.isIntersecting && (en.intersectionRatio > 0.55 || en.intersectionRect.height > en.rootBounds.height * 0.5)) {
+        s.classList.add("in");
+        current = +s.dataset.index;
+        count.textContent = pad(current + 1) + " / " + pad(total);
+        progress.style.width = ((current + 1) / total) * 100 + "%";
+        history.replaceState(null, "", "#" + s.id);
+        s.querySelectorAll("[data-count]").forEach(countUp);
+        hydrate(s);
+        bg(slides[current + 1]);
+        s.querySelectorAll(".case__videos video, .film__bg video").forEach((v) => v.play().catch(() => {}));
+      } else if (!en.isIntersecting) {
+        s.querySelectorAll("video").forEach((v) => v.pause());
+      }
+    });
+  }, { root: deck, threshold: [0, 0.2, 0.4, 0.6, 0.8] });
+  slides.forEach((s) => io.observe(s));
+
+  const go = (i) => { i = Math.max(0, Math.min(total - 1, i)); slides[i].scrollIntoView({ behavior: "smooth" }); };
+
+  // Menu
+  const body = document.body, burger = document.getElementById("burger");
+  const toggleMenu = (open) => { body.classList.toggle("menu-open", open); burger.setAttribute("aria-expanded", open); };
+  burger.onclick = () => toggleMenu(!body.classList.contains("menu-open"));
+  document.getElementById("home").onclick = () => go(0);
+  document.querySelectorAll("#menu [data-go]").forEach((b) => (b.onclick = () => { toggleMenu(false); go(+b.dataset.go); }));
+
+  // Details dialog (mccann.com "details-dialog")
+  const dlg = document.getElementById("dlg"), dlgBody = document.getElementById("dlgBody");
+  function openDlg(tplId, slide) {
+    const tpl = document.getElementById(tplId); if (!tpl) return;
+    slide.classList.add("active");
+    setTimeout(() => {
+      dlgBody.innerHTML = ""; dlgBody.appendChild(tpl.content.cloneNode(true)); hydrate(dlgBody);
+      dlg.classList.add("open"); dlg.scrollTop = 0;
+      const v = dlgBody.querySelector(".dlg__media--one video"); if (v) v.play().catch(() => {});
+      slide.querySelectorAll("video").forEach((x) => x.pause());
+    }, 450);
+  }
+  function closeDlg() {
+    dlg.classList.remove("open"); dlgBody.querySelectorAll("video").forEach((v) => v.pause());
+    slides.forEach((s) => s.classList.remove("active"));
+    const s = slides[current]; s.querySelectorAll(".case__videos video, .film__bg video").forEach((v) => v.play().catch(() => {}));
+  }
+  document.querySelectorAll("[data-dialog]").forEach((b) => (b.onclick = () => openDlg(b.dataset.dialog, b.closest(".slide"))));
+  document.getElementById("dlgClose").onclick = closeDlg;
+
+  // Keyboard: presentation mode
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest && e.target.closest("video")) return;
+    const k = e.key;
+    if (dlg.classList.contains("open")) { if (k === "Escape" || k === "Backspace") { e.preventDefault(); closeDlg(); } return; }
+    if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(k)) { e.preventDefault(); go(current + 1); }
+    else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(k)) { e.preventDefault(); go(current - 1); }
+    else if (k === "Home") { e.preventDefault(); go(0); }
+    else if (k === "End") { e.preventDefault(); go(total - 1); }
+    else if (k === "Enter") { const b = slides[current].querySelector("[data-dialog]"); if (b) { e.preventDefault(); b.click(); } }
+    else if (k === "Escape") toggleMenu(false);
+    else if (k === "m" || k === "M") toggleMenu(!body.classList.contains("menu-open"));
+    else if (k === "f" || k === "F") { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  });
+
+  // Start at hash, reveal UI after the intro
+  const start = slides.findIndex((s) => "#" + s.id === location.hash);
+  if (start > 0) { slides[start].scrollIntoView(); body.classList.add("ready"); }
+  else (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => { body.classList.add("go"); setTimeout(() => body.classList.add("ready"), 4300); }));
+  if (start > 0) body.classList.add("go");
+})();
+</script>
+</body>
+</html>

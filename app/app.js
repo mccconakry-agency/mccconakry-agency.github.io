@@ -162,7 +162,7 @@ function render() {
   $('#role2').textContent = r2 && r2 !== r1 ? r2 : '';
   // Nom en grand, une taille commune aux deux lignes : limitée par la largeur ET la hauteur de l'écran (petits téléphones)
   const room = ($(".hero").clientHeight - $(".poste").offsetHeight - 14) / 1.9; // 2 lignes à .82 + marges
-  nm.style.fontSize = fitLines(lines, w, Math.max(28, Math.min(96, w * .28, innerHeight * .11, room))) + "px";
+  nm.style.fontSize = fitLines(lines, w, Math.max(26, Math.min(78, w * .23, innerHeight * .09, room))) + "px";
   document.body.classList.toggle('has-photo', hasPhoto);
   if (hasPhoto) { if ($('#cover').getAttribute('src') !== P.photo) $('#cover').src = P.photo; } else $('#cover').removeAttribute('src');
   $('#ph').textContent = ((P.prenom || '')[0] || '') + ((P.nom || '')[0] || '');
