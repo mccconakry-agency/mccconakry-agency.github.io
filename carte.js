@@ -63,7 +63,7 @@ function vcard() {
   if (agencySite()) L.push(`URL;TYPE=WORK:${safeUrl(agencySite())}`);
   if (D.portfolio) L.push(`item3.URL:${safeUrl(D.portfolio)}`, 'item3.X-ABLabel:Portfolio');
   L.push(`item4.URL:${location.href}`, 'item4.X-ABLabel:Carte');
-  if (D.rue || D.ville || D.pays) L.push(`ADR;TYPE=WORK:;;${esc(D.rue)};${esc(D.ville)};;;${esc(D.pays)}`);
+  if (D.rue || AG.rue || D.ville || D.pays) L.push(`ADR;TYPE=WORK:;;${esc(D.rue || AG.rue)};${esc(D.ville)};;;${esc(D.pays)}`);
   const note = [];
   if (D.lieu || D.date) note.push(`Rencontré(e) le ${metDate('fr') || '…'}${D.lieu ? ' (' + D.lieu + ')' : ''} · Met on ${metDate('en') || '…'}`);
   if (D.bioFR) note.push(D.bioFR);
@@ -133,9 +133,9 @@ function render() {
   const web = agencySite();
   $('#web').hidden = !web;
   if (web) { $('#web').href = safeUrl(web); $('#webLbl').textContent = t().web; $('#webTxt').textContent = web.replace(/^https?:\/\//i, '').replace(/\/$/, ''); }
-  const adr = [D.org, D.rue, D.ville, D.pays].filter(Boolean).join(', ');
+  const adr = AG.adresse || [D.org, D.rue, D.ville, D.pays].filter(Boolean).join(', ');
   $('#adrRow').hidden = !adr;
-  $('#adrRow').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(adr);
+  $('#adrRow').href = AG.maps || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(adr));
   $('#adrLbl').textContent = t().adr; $('#adr').textContent = adr;
   const mail = AG.email || D.email;
   $('#mailRow').hidden = !mail;

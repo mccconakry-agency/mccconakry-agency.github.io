@@ -3,72 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1d6fd6">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="Présentation agence · McCANN Conakry">
 <link rel="icon" href="app/icons/icon-192.png">
 <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
 <title>Présentation agence · McCANN Conakry</title>
 <style>
-  @font-face { font-family: Inter; font-weight: 700; src: url(app/fonts/Inter-Bold.ttf) format("truetype"); font-display: swap; }
+  @font-face { font-family: Inter; font-weight: 400; src: url(app/fonts/Inter-Regular.ttf) format("truetype"); font-display: swap; }
+  @font-face { font-family: Inter; font-weight: 500; src: url(app/fonts/Inter-Medium.ttf) format("truetype"); font-display: swap; }
 
-  /* Minimaliste : le logo, deux onglets, le contenu. Fond dégradé McCANN (charte 2025, texte blanc uniquement). */
-  :root { --out: cubic-bezier(.2,.85,.25,1); --glass: rgba(0,23,71,.28); --edge: rgba(255,255,255,.35); }
+  /* Fond noir + emblème Truth Well Told en surimpression (charte McCANN 2025).
+     Boutons dans le style du site mccann-afrique.com : étiquettes carrées, petites capitales espacées. */
+  :root { --out: cubic-bezier(.2,.85,.25,1); --line: rgba(255,255,255,.22); }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { background: #001747; }
-  body { margin: 0; min-height: 100svh; color: #fff; font: 700 14px/1.3 Inter, -apple-system, Helvetica, sans-serif; -webkit-tap-highlight-color: transparent;
-    background: #001747 url(img/gradient-v.jpg) center / cover no-repeat fixed; display: flex; flex-direction: column; }
-  @media (min-aspect-ratio: 1/1) { body { background-image: url(img/gradient-h.jpg); } }
-  button { font: inherit; color: inherit; cursor: pointer; }
+  html { background: #000; }
+  body { margin: 0; min-height: 100svh; background: #000; color: #fff; font: 400 14px/1.4 Inter, -apple-system, Helvetica, sans-serif;
+    -webkit-tap-highlight-color: transparent; display: flex; flex-direction: column; overflow-x: hidden; }
+  button, a { font: inherit; color: inherit; cursor: pointer; }
 
-  .top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: calc(env(safe-area-inset-top) + 14px) 18px 12px; max-width: 980px; width: 100%; margin: 0 auto; }
-  .logo { height: 19px; width: auto; fill: #fff; display: block; }
+  /* Emblème en filigrane : très légère opacité, rotation lente */
+  .twt { position: fixed; z-index: 0; left: 50%; top: 50%; width: min(135vw, 135vh); aspect-ratio: 1; margin: calc(min(135vw, 135vh) / -2) 0 0 calc(min(135vw, 135vh) / -2);
+    background: url(img/twt-emblem.svg) center / contain no-repeat; opacity: 0; pointer-events: none;
+    animation: twtIn 2.4s ease-out .2s forwards, spin 140s linear infinite; }
+  @keyframes twtIn { to { opacity: .08; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  body.web .twt { display: none; }
 
-  /* Onglets */
-  .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 99px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--edge); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .tab { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px; border: 0; border-radius: 99px; background: none; font-size: 13.5px; white-space: nowrap; transition: background .3s, color .3s; }
-  .tab svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .tab.on { background: #fff; color: #001747; }
-  body.web .logo { display: none; } /* la présentation web a déjà son logo */
-  body.web .top { justify-content: center; }
-  @media (max-width: 400px) { .top { flex-direction: column; align-items: flex-start; } .tabs { align-self: stretch; } .tab { flex: 1; justify-content: center; padding: 0 8px; } }
+  .top, .panel { position: relative; z-index: 1; }
+  .top { flex: none; width: 100%; max-width: 980px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 18px) 20px 14px; }
+  .logo { height: 22px; width: auto; fill: #fff; display: block; }
+  .kicker { margin: 30px 0 10px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); }
 
-  /* Panneaux */
+  /* Onglets = étiquettes du site (carrées, bordure fine ; l'active est pleine) */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab { height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 0; background: none;
+    font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background .25s, color .25s, border-color .25s; }
+  .tab.on { background: #fff; color: #000; border-color: #fff; }
+  .tab:not(.on):hover { border-color: #fff; }
+  /* Sur la présentation web : on garde seulement les onglets (elle a déjà son logo) */
+  body.web .top { padding-bottom: 10px; }
+  body.web .logo, body.web .kicker { display: none; }
+
   .panel { flex: 1; display: flex; flex-direction: column; min-height: 0; animation: in .5s var(--out); }
-  @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  #pVideo { justify-content: center; align-items: center; padding: 8px 18px calc(env(safe-area-inset-bottom) + 24px); gap: 14px; }
-  .frame { position: relative; width: 100%; max-width: 940px; aspect-ratio: 16 / 9; background: #000; box-shadow: 0 30px 70px rgba(0,10,40,.45); }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  #pVideo { width: 100%; max-width: 980px; margin: 0 auto; padding: 8px 20px calc(env(safe-area-inset-bottom) + 28px); gap: 16px; }
+  .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; outline: 1px solid rgba(255,255,255,.08); }
   .frame video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
-  .sound { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px;
-    border: 0; border-radius: 99px; background: #fff; color: #001747; box-shadow: 0 8px 24px rgba(0,0,0,.35); animation: breathe 2.6s ease-in-out infinite; }
-  .sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  @keyframes breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.06); } }
+  .sound { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 40px; padding: 0 16px; border: 0; border-radius: 0;
+    background: #fff; color: #000; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.45); } 60% { box-shadow: 0 0 0 12px rgba(255,255,255,0); } }
 
-  /* Partager : petit, discret */
-  .share { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 15px; border: 0; border-radius: 99px;
-    background: var(--glass); box-shadow: inset 0 0 0 1px var(--edge); font-size: 13px; transition: transform .25s var(--out); }
-  .share svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .share:active { transform: scale(.94); }
+  /* Partager : lien texte comme « Voir le projet → » sur le site */
+  .share { align-self: flex-start; padding: 8px 0; border: 0; background: none; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+    border-bottom: 1px solid transparent; transition: border-color .25s; }
+  .share:hover, .share:focus-visible { border-bottom-color: #fff; }
 
   #pWeb { padding: 0 0 env(safe-area-inset-bottom); }
   #pWeb iframe { flex: 1; width: 100%; border: 0; background: #000; display: block; }
 
-  /* Repli du partage sur ordinateur */
-  .sheet { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
-  .sheet > div { width: 100%; max-width: 480px; background: #fff; color: #000; border-radius: 20px 20px 0 0; padding: 18px 18px calc(env(safe-area-inset-bottom) + 16px); animation: up .3s var(--out); }
-  .sheet a, .sheet button { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; margin-top: 8px; border: 1px solid rgba(0,0,0,.15); border-radius: 12px; background: none; color: #000; text-decoration: none; font-size: 15px; }
-  .sheet .x { background: #000; color: #fff; border: 0; }
+  /* Repli du partage (ordinateur) */
+  .sheet { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.7); display: flex; align-items: flex-end; justify-content: center; }
+  .sheet > div { width: 100%; max-width: 480px; background: #000; border-top: 1px solid var(--line); padding: 18px 20px calc(env(safe-area-inset-bottom) + 18px); animation: up .3s var(--out); }
+  .sheet a, .sheet button { display: flex; align-items: center; width: 100%; height: 50px; border: 0; border-bottom: 1px solid var(--line); background: none; text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+  .sheet a::after, .sheet #shCopy::after { content: "\2192"; margin-left: auto; }
+  .sheet .x { justify-content: center; margin-top: 14px; border: 1px solid #fff; background: #fff; color: #000; }
   @keyframes up { from { transform: translateY(100%); } to { transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .panel, .sound, .sheet > div { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .twt { animation: twtIn .01s forwards; } .panel, .sound, .sheet > div { animation: none; } }
 </style>
 </head>
 <body>
+<div class="twt" aria-hidden="true"></div>
+
 <header class="top">
   <svg class="logo" viewBox="486.5 429 947 222" role="img" aria-label="McCANN"><path d="M1277.47,650.95h56.74l-1.9-117.61,37.72,117.61h63.4v-221.9h-57.06l2.22,111.9-36.14-111.9h-64.99v221.9ZM1112,650.95h56.74l-1.9-117.61,37.72,117.61h63.4v-221.9h-57.06l2.22,111.9-36.14-111.9h-64.98v221.9ZM1008.98,574.24l12.68-79.88,12.36,79.88h-25.04ZM996.93,650.95l5.07-31.38h38.99l4.76,31.38h62.45l-44.7-221.9h-79.88l-44.38,221.9h57.69ZM935.12,645.56v-61.5c-6.97,7.29-15.85,11.41-28.21,11.41-23.14,0-38.99-19.34-38.99-54.84s15.85-54.84,38.04-54.84c13.31,0,21.56,5.07,29.16,13v-64.35c-9.83-5.07-22.19-7.61-35.19-7.61-57.38,0-95.1,40.89-95.1,113.17s37.09,113.17,93.52,113.17c13.63,0,26.63-1.9,36.77-7.61M796.9,647.78v-49.14c-5.71,5.39-11.41,7.92-19.97,7.92-14.26,0-25.04-11.73-25.04-31.07,0-20.29,10.78-32.02,25.04-32.02,8.88,0,14.58,3.17,19.97,9.19v-52.94c-5.71-3.49-15.85-5.39-24.73-5.39-43.11,0-73.86,28.85-73.86,80.2s30.11,78.62,72.59,78.62c9.51,0,18.7-1.59,25.99-5.39M486.56,650.95h56.74l-.95-129.97,27.26,129.97h36.77l27.26-129.97-.95,129.97h58.01v-221.9h-80.84l-20.92,113.49-20.29-113.49h-82.1v221.9Z"/></svg>
+  <p class="kicker" id="kicker"></p>
   <nav class="tabs" role="tablist">
-    <button class="tab on" id="tVideo" role="tab"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg><span id="lVideo"></span></button>
-    <button class="tab" id="tWeb" role="tab"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8M12 17v4"/></svg><span id="lWeb"></span></button>
+    <button class="tab on" id="tVideo" role="tab"></button>
+    <button class="tab" id="tWeb" role="tab"></button>
   </nav>
 </header>
 
@@ -76,12 +89,12 @@
 <main class="panel" id="pVideo">
   <div class="frame">
     <video id="film" playsinline controls preload="auto"></video>
-    <button class="sound" id="sound" hidden><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span id="lSound"></span></button>
+    <button class="sound" id="sound" hidden></button>
   </div>
-  <button class="share" id="sVideo"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H5v10h14V11h-3"/></svg><span class="sl"></span></button>
+  <button class="share" id="sVideo"></button>
 </main>
 
-<!-- Onglet 2 : présentation web détaillée (son propre bouton Partager est dans la présentation) -->
+<!-- Onglet 2 : présentation web détaillée (son bouton Partager est dans la présentation) -->
 <main class="panel" id="pWeb" hidden></main>
 
 <div class="sheet" id="sheet" hidden><div>
@@ -91,20 +104,20 @@
   <button class="x" id="shClose"></button>
 </div></div>
 
-<script src="agence.js?v=8"></script>
+<script src="agence.js?v=9"></script>
 <script>
 "use strict";
 const $ = s => document.querySelector(s);
 const AG = Object.assign({ film: 'video/mccann-conakry-film-2026.mp4', detail: 'presentation-detaillee/' }, window.AGENCE);
 const fr = (navigator.language || 'fr').toLowerCase().startsWith('fr');
 const T = fr
-  ? { video: 'Vidéo', web: 'Présentation web', sound: 'Activer le son', share: 'Partager', mail: 'E-mail', copy: 'Copier le lien', copied: 'Lien copié ✓', close: 'Fermer',
+  ? { kicker: 'Présentation agence', video: 'Vidéo', web: 'Présentation web', sound: 'Activer le son', share: 'Partager →', mail: 'E-mail', copy: 'Copier le lien', copied: 'Lien copié ✓', close: 'Fermer',
       text: 'Découvrez McCANN Conakry en vidéo', title: 'McCANN Conakry · Présentation vidéo' }
-  : { video: 'Video', web: 'Web presentation', sound: 'Turn sound on', share: 'Share', mail: 'Email', copy: 'Copy link', copied: 'Link copied ✓', close: 'Close',
+  : { kicker: 'Agency presentation', video: 'Video', web: 'Web presentation', sound: 'Turn sound on', share: 'Share →', mail: 'Email', copy: 'Copy link', copied: 'Link copied ✓', close: 'Close',
       text: 'Discover McCANN Conakry on video', title: 'McCANN Conakry · Video presentation' };
 document.documentElement.lang = fr ? 'fr' : 'en';
-$('#lVideo').textContent = T.video; $('#lWeb').textContent = T.web; $('#lSound').textContent = T.sound;
-document.querySelectorAll('.sl').forEach(e => { e.textContent = T.share; });
+$('#kicker').textContent = T.kicker; $('#tVideo').textContent = T.video; $('#tWeb').textContent = T.web;
+$('#sound').textContent = T.sound; $('#sVideo').textContent = T.share;
 
 /* ---------- Vidéo : lecture immédiate ----------
    Toucher l'onglet = lecture avec le son. À l'arrivée sur la page, le navigateur n'autorise que la lecture

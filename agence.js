@@ -3,7 +3,9 @@
 window.AGENCE = {
   site: 'www.mccann-afrique.com',              // site web de l'entreprise (sans https://)
   email: 'mccannconakry@mccannconakry.com',    // e-mail de contact de l'agence (pied de page)
-  adresse: 'Conakry, Guinée',                  // adresse de l'agence (pied de page de la présentation)
+  adresse: 'Kipé, Centre émetteur · Radisson Blu Hotel, Conakry',   // adresse de l'agence (pied de page de la carte et fiche contact)
+  rue: 'Kipé, Centre émetteur · Radisson Blu Hotel',  // rue enregistrée dans la fiche contact (la ville et le pays viennent du profil)
+  maps: 'https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Hotel+Conakry',  // lien ouvert en touchant l'adresse (Google Maps)
   presentation: 'presentation.html',           // page « Présentation agence » (vidéo + présentation détaillée). Vide = onglet et bouton masqués.
   film: 'video/mccann-conakry-film-2026.mp4',  // présentation vidéo
   detail: 'presentation-detaillee/',          // présentation détaillée (page web interactive)

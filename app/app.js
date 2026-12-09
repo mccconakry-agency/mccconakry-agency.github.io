@@ -83,7 +83,7 @@ function vcard(photoB64) {
   if (P.email) L.push(`EMAIL;TYPE=INTERNET,WORK:${P.email}`);
   if (agencySite()) L.push(`URL;TYPE=WORK:${withHttps(agencySite())}`);
   if (P.portfolio) L.push(`item3.URL:${P.portfolio}`, 'item3.X-ABLabel:Portfolio');
-  if (P.rue || P.ville || P.pays) L.push(`ADR;TYPE=WORK:;;${esc(P.rue)};${esc(P.ville)};;;${esc(P.pays)}`);
+  if (P.rue || AG.rue || P.ville || P.pays) L.push(`ADR;TYPE=WORK:;;${esc(P.rue || AG.rue)};${esc(P.ville)};;;${esc(P.pays)}`);
   // Note : date de la rencontre (le jour où le QR est montré). La bio (jusqu'à 700 caractères) ne va que dans la fiche
   // envoyée à distance (.vcf) et sur la carte en ligne : dans le QR hors ligne, elle le rendrait illisible.
   const note = [meetNote()];
