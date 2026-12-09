@@ -2,5 +2,5 @@
    Une seule modification ici met à jour les 6 cartes. */
 window.AGENCE = {
   site: 'www.mccann.com',            // site web de l'entreprise (sans https://)
-  presentation: ''   // vide = onglet et bouton masqués. Ensuite : 'presentation.pdf' (fichier à la racine du site) ou un lien complet https://…
+  presentation: 'presentation.html'   // page du film de l'agence (video/). Vide = onglet et bouton masqués.
 };
