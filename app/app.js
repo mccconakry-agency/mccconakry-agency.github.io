@@ -82,7 +82,6 @@ function vcard(photoB64) {
   if (wa) L.push(`item2.URL:${waURL()}`, 'item2.X-ABLabel:WhatsApp');
   if (P.email) L.push(`EMAIL;TYPE=INTERNET,WORK:${P.email}`);
   if (agencySite()) L.push(`URL;TYPE=WORK:${withHttps(agencySite())}`);
-  if (P.portfolio) L.push(`item3.URL:${P.portfolio}`, 'item3.X-ABLabel:Portfolio');
   if (P.rue || AG.rue || P.ville || P.pays) L.push(`ADR;TYPE=WORK:;;${esc(P.rue || AG.rue)};${esc(P.ville)};;;${esc(P.pays)}`);
   // Note : date de la rencontre (le jour où le QR est montré). La bio (jusqu'à 700 caractères) ne va que dans la fiche
   // envoyée à distance (.vcf) et sur la carte en ligne : dans le QR hors ligne, elle le rendrait illisible.
@@ -110,8 +109,8 @@ const longDate = l => new Date().toLocaleDateString(l === 'en' ? 'en-GB' : 'fr-F
 const meetNote = () => `Rencontré(e) le ${longDate('fr')} · Met on ${longDate('en')}`;
 function cardURL() {
   const d = Object.assign({}, P);
-  // Champs retirés (signature, site perso, lieu de rencontre) : places gardées vides pour rester compatible avec les liens déjà partagés
-  ['motsFR', 'motsEN', 'site', 'lieu'].forEach(k => { d[k] = ''; });
+  // Champs retirés (signature, site perso, lieu de rencontre, portfolio) : places gardées vides pour rester compatible avec les liens déjà partagés
+  ['motsFR', 'motsEN', 'site', 'lieu', 'portfolio'].forEach(k => { d[k] = ''; });
   d.date = today();
   d.photo = P.photoId || ''; // photo mise en ligne depuis l'app (hébergeur photo, voir agence.js)
   Object.keys(CARD_DEF).forEach(k => { if (d[k] === CARD_DEF[k]) d[k] = ''; }); // valeurs par défaut : inutile de les transporter
@@ -245,7 +244,7 @@ document.querySelectorAll('.sheet').forEach(s => {
 });
 
 /* Profil */
-const FIELDS = ['prenom', 'nom', 'posteFR', 'posteEN', 'tel1', 'tel2', 'whatsapp', 'email', 'bioFR', 'bioEN', 'portfolio', 'ville', 'rue'];
+const FIELDS = ['prenom', 'nom', 'posteFR', 'posteEN', 'tel1', 'tel2', 'whatsapp', 'email', 'bioFR', 'bioEN', 'ville', 'rue'];
 let pendingPhoto;
 function openSettings(welcome) {
   FIELDS.forEach(f => { $('#f-' + f).value = P[f] || ''; });
@@ -329,7 +328,6 @@ function shareText() {
   if (P.tel1) L.push(`${t().tel} ${P.tel1}`);
   if (waNumber()) L.push(`WhatsApp : https://wa.me/${waNumber().replace(/^\+/, '')}`);
   if (P.email) L.push(P.email);
-  if (P.portfolio) L.push(P.portfolio);
   if (agencySite()) L.push(agencySite());
   L.push('', `${t().cardLink} ${cardURL()}`);
   return L.join('\n').trim();
